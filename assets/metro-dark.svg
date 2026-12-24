@@ -1,18 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="400" viewBox="0 0 840 400" role="img" aria-label="stack as a metro map">
 <rect x="0.5" y="0.5" width="839" height="399" rx="10" fill="#0d1117" stroke="#30363d"/>
 <g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">
-<text x="24" y="32" font-size="14" font-weight="600" fill="#e6edf3">stack / metro map</text><text x="816" y="32" font-size="12" fill="#7d8590" text-anchor="end">6 lines, 43 stations</text>
+<text x="24" y="32" font-size="14" font-weight="600" fill="#e6edf3">stack / metro map</text><text x="816" y="32" font-size="12" fill="#7d8590" text-anchor="end">6 lines, 44 stations</text>
 <path d="M70,86 L806,86" fill="none" stroke="#6C63FF" stroke-width="4" stroke-linecap="round"/>
 <rect x="802" y="78" width="5" height="16" rx="2" fill="#6C63FF"/>
 <rect x="30" y="76" width="76" height="20" rx="10" fill="#0d1117" stroke="#6C63FF" stroke-width="1.5"/><text x="68" y="90" font-size="11" font-weight="600" fill="#e6edf3" text-anchor="middle">frontend</text>
 <circle cx="150" cy="86" r="5" fill="#0d1117" stroke="#6C63FF" stroke-width="2.5"/><text x="150" y="75" font-size="11" fill="#e6edf3" text-anchor="middle">React</text>
-<circle cx="239" cy="86" r="5" fill="#0d1117" stroke="#6C63FF" stroke-width="2.5"/><text x="239" y="106" font-size="11" fill="#e6edf3" text-anchor="middle">Angular</text>
-<circle cx="328" cy="86" r="5" fill="#0d1117" stroke="#6C63FF" stroke-width="2.5"/><text x="328" y="75" font-size="11" fill="#e6edf3" text-anchor="middle">Next.js</text>
-<circle cx="417" cy="86" r="5" fill="#0d1117" stroke="#6C63FF" stroke-width="2.5"/><text x="417" y="106" font-size="11" fill="#e6edf3" text-anchor="middle">TypeScript</text>
-<circle cx="505" cy="86" r="5" fill="#0d1117" stroke="#6C63FF" stroke-width="2.5"/><text x="505" y="75" font-size="11" fill="#e6edf3" text-anchor="middle">Redux</text>
-<circle cx="594" cy="86" r="5" fill="#0d1117" stroke="#6C63FF" stroke-width="2.5"/><text x="594" y="106" font-size="11" fill="#e6edf3" text-anchor="middle">NgRx</text>
-<circle cx="683" cy="86" r="5" fill="#0d1117" stroke="#6C63FF" stroke-width="2.5"/><text x="683" y="75" font-size="11" fill="#e6edf3" text-anchor="middle">RxJS</text>
-<circle cx="772" cy="86" r="5" fill="#0d1117" stroke="#6C63FF" stroke-width="2.5"/><text x="772" y="106" font-size="11" fill="#e6edf3" text-anchor="middle">Sass</text>
+<circle cx="228" cy="86" r="5" fill="#0d1117" stroke="#6C63FF" stroke-width="2.5"/><text x="228" y="106" font-size="11" fill="#e6edf3" text-anchor="middle">Angular</text>
+<circle cx="306" cy="86" r="5" fill="#0d1117" stroke="#6C63FF" stroke-width="2.5"/><text x="306" y="75" font-size="11" fill="#e6edf3" text-anchor="middle">Next.js</text>
+<circle cx="383" cy="86" r="5" fill="#0d1117" stroke="#6C63FF" stroke-width="2.5"/><text x="383" y="106" font-size="11" fill="#e6edf3" text-anchor="middle">TypeScript</text>
+<circle cx="461" cy="86" r="5" fill="#0d1117" stroke="#6C63FF" stroke-width="2.5"/><text x="461" y="75" font-size="11" fill="#e6edf3" text-anchor="middle">Redux</text>
+<circle cx="539" cy="86" r="5" fill="#0d1117" stroke="#6C63FF" stroke-width="2.5"/><text x="539" y="106" font-size="11" fill="#e6edf3" text-anchor="middle">NgRx</text>
+<circle cx="616" cy="86" r="5" fill="#0d1117" stroke="#6C63FF" stroke-width="2.5"/><text x="616" y="75" font-size="11" fill="#e6edf3" text-anchor="middle">RxJS</text>
+<circle cx="694" cy="86" r="5" fill="#0d1117" stroke="#6C63FF" stroke-width="2.5"/><text x="694" y="106" font-size="11" fill="#e6edf3" text-anchor="middle">Sass</text>
+<circle cx="772" cy="86" r="5" fill="#0d1117" stroke="#6C63FF" stroke-width="2.5"/><text x="772" y="75" font-size="11" fill="#e6edf3" text-anchor="middle">Tailwind CSS</text>
 <path d="M70,140 L806,140" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
 <rect x="802" y="132" width="5" height="16" rx="2" fill="#f59e0b"/>
 <rect x="30" y="130" width="76" height="20" rx="10" fill="#0d1117" stroke="#f59e0b" stroke-width="1.5"/><text x="68" y="144" font-size="11" font-weight="600" fill="#e6edf3" text-anchor="middle">backend</text>

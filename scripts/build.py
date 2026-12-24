@@ -117,7 +117,7 @@ def skyline(total, weeks, year, t, dark):
 
 
 STACK = [
-    ("frontend", ["React", "Angular", "Next.js", "TypeScript", "Redux", "NgRx", "RxJS", "Sass"]),
+    ("frontend", ["React", "Angular", "Next.js", "TypeScript", "Redux", "NgRx", "RxJS", "Sass", "Tailwind CSS"]),
     ("backend", ["Node.js", "NestJS", "Express", "Java", "Spring Boot", "Python", "FastAPI", "Django"]),
     ("data", ["PostgreSQL", "MongoDB", "MySQL", "Cosmos DB", "Redis", "Elasticsearch", "Kafka", "GraphQL"]),
     ("ai", ["RAG", "LangGraph", "LangChain", "MCP servers", "Vector DBs", "Semantic search"]),
@@ -135,12 +135,12 @@ def metro(t, hub):
     for i, (name, stops) in enumerate(STACK):
         y, c = top + i * gap, colors[i % len(colors)]
         px, x0, x1 = (150, 268, 772) if hub else (30, 150, 772)
-        end = x0 + (len(stops) - 1) * (x1 - x0) / 7 + 34
+        step = (x1 - x0) / max(7, len(stops) - 1)
+        end = x0 + (len(stops) - 1) * step + 34
         d = f"M62,{mid} C112,{mid} 112,{y} 162,{y} L{end:.0f},{y}" if hub else f"M70,{y} L{end:.0f},{y}"
         parts.append(f'<path d="{d}" fill="none" stroke="{c}" stroke-width="4" stroke-linecap="round"/>')
         parts.append(f'<rect x="{end - 4:.0f}" y="{y - 8}" width="5" height="16" rx="2" fill="{c}"/>')
         parts.append(f'<rect x="{px}" y="{y - 10}" width="76" height="20" rx="10" fill="{t["bg"]}" stroke="{c}" stroke-width="1.5"/><text x="{px + 38}" y="{y + 4}" font-size="11" font-weight="600" fill="{t["fg"]}" text-anchor="middle">{name}</text>')
-        step = (x1 - x0) / 7
         for j, s in enumerate(stops):
             x = x0 + j * step
             ty = y - 11 if j % 2 == 0 else y + 20

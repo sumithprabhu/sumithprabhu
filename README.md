@@ -37,17 +37,3 @@ Happy to talk about scalable architecture, clean APIs and anything LLM shaped. I
   <source media="(prefers-color-scheme: dark)" srcset="assets/skyline-dark.svg">
   <img alt="contribution skyline" src="assets/skyline-light.svg" width="100%">
 </picture>
-
-## Now
-
-<!-- NOW:START -->
-**Currently building:** AI agents with LangGraph and MCP servers
-
-**Latest merged PRs**
-
-- [[PRODUCT-18162] Admin Dashboard for tracker: Improve Productivity Data Visualiza](https://github.com/M32-AI/pulsr-web/pull/29) in `M32-AI/pulsr-web`
-- [docs: keep the hook secret locally and redeploy after changing it](https://github.com/sumithprabhu/demo-shop/pull/4) in `sumithprabhu/demo-shop`
-- [docs: say which branch deploys where](https://github.com/sumithprabhu/demo-shop/pull/3) in `sumithprabhu/demo-shop`
-
-<sub>refreshed 2026-12-24 14:17 UTC by a GitHub Action</sub>
-<!-- NOW:END -->

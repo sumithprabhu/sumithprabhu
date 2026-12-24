@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
 """Builds the generated parts of the profile README.
 
-Writes SVGs into assets/ (each in a dark and a light variant) and fills the
-<!-- NOW:START --> block in README.md. The "currently building" line comes from now.txt.
+Writes SVGs into assets/, each in a dark and a light variant.
 
 Stdlib only. Needs GITHUB_TOKEN (or GH_TOKEN) in the environment.
-Only public repositories and public pull requests are ever written out.
+Only public repositories are read.
 """
 import datetime as dt
 import hashlib
@@ -256,29 +255,6 @@ def ghost_button(t, key, text):
     return svg(t, w, 34, body, f"{key}: {text}")
 
 
-def now_block():
-    out = []
-    note = ROOT / "now.txt"
-    if note.exists() and note.read_text().strip():
-        out += [f"**Currently building:** {note.read_text().strip().splitlines()[0]}", ""]
-    q = urllib.parse.quote(f"author:{USER} is:pr is:merged is:public")
-    prs = api(f"/search/issues?q={q}&sort=updated&order=desc&per_page=3").get("items", [])
-    if prs:
-        out += ["**Latest merged PRs**", ""]
-        for pr in prs:
-            repo = pr["repository_url"].split("/repos/")[1]
-            out.append(f"- [{pr['title'][:80]}]({pr['html_url']}) in `{repo}`")
-        out.append("")
-    stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-    out.append(f"<sub>refreshed {stamp} by a GitHub Action</sub>")
-    return "\n".join(out)
-
-
-def fill(text, tag, block):
-    pat = rf"<!-- {tag}:START -->.*?<!-- {tag}:END -->"
-    return re.sub(pat, lambda _: f"<!-- {tag}:START -->\n{block}\n<!-- {tag}:END -->", text, flags=re.S)
-
-
 def main():
     year = dt.datetime.now(dt.timezone.utc).year
     ASSETS.mkdir(exist_ok=True)
@@ -297,11 +273,6 @@ def main():
             out[f"link-{key}"] = link_button(t, key, text)
         for k, v in out.items():
             (ASSETS / f"{k}-{name}.svg").write_text(v)
-    readme = ROOT / "README.md"
-    text = readme.read_text()
-    new = fill(text, "NOW", now_block())
-    if new != text:
-        readme.write_text(new)
     print(f"ok: {total} contributions, {len(weeks)} weeks, {len(repos)} public repos")
 
 

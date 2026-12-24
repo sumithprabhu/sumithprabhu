@@ -155,36 +155,60 @@ METRO = [
 ]
 
 
-def metro(t):
-    h, mid = 292, 164
-    parts = [head(t, W, "stack / metro map", "every line ends in production")]
+
+def metro(t, hub):
+    h, mid = 280, 158
+    n = sum(len(x) for _, x in METRO)
+    parts = [head(t, W, "stack / metro map", f"{len(METRO)} lines, {n} stations")]
     for i, (name, stops) in enumerate(METRO):
-        y, c = 80 + i * 42, CAT[i]
-        parts.append(f'<path d="M62,{mid} C112,{mid} 112,{y} 162,{y} L678,{y} C728,{y} 728,{mid} 778,{mid}" fill="none" stroke="{c}" stroke-width="4" stroke-linecap="round"/>')
-        parts.append(f'<rect x="150" y="{y - 10}" width="76" height="20" rx="10" fill="{t["bg"]}" stroke="{c}" stroke-width="1.5"/><text x="188" y="{y + 4}" font-size="11" font-weight="600" fill="{t["fg"]}" text-anchor="middle">{name}</text>')
+        y, c = 74 + i * 42, CAT[i]
+        if hub:
+            d, px, x0, x1 = f"M62,{mid} C112,{mid} 112,{y} 162,{y} L796,{y}", 150, 300, 760
+        else:
+            d, px, x0, x1 = f"M70,{y} L796,{y}", 30, 200, 760
+        parts.append(f'<path d="{d}" fill="none" stroke="{c}" stroke-width="4" stroke-linecap="round"/>')
+        parts.append(f'<rect x="792" y="{y - 8}" width="5" height="16" rx="2" fill="{c}"/>')
+        parts.append(f'<rect x="{px}" y="{y - 10}" width="76" height="20" rx="10" fill="{t["bg"]}" stroke="{c}" stroke-width="1.5"/><text x="{px + 38}" y="{y + 4}" font-size="11" font-weight="600" fill="{t["fg"]}" text-anchor="middle">{name}</text>')
         for j, s in enumerate(stops):
-            x = 290 + j * (370 / (len(stops) - 1))
+            x = x0 + j * ((x1 - x0) / (len(stops) - 1))
             parts.append(f'<circle cx="{x:.0f}" cy="{y}" r="5" fill="{t["bg"]}" stroke="{c}" stroke-width="2.5"/><text x="{x:.0f}" y="{y - 11}" font-size="11" fill="{t["fg"]}" text-anchor="middle">{s}</text>')
-    for x, lab in ((62, "idea"), (778, "prod")):
-        parts.append(f'<circle cx="{x}" cy="{mid}" r="24" fill="{t["bg"]}" stroke="{t["fg"]}" stroke-width="2.5"/><text x="{x}" y="{mid + 4}" font-size="12" font-weight="600" fill="{t["fg"]}" text-anchor="middle">{lab}</text>')
+    if hub:
+        parts.append(f'<circle cx="62" cy="{mid}" r="26" fill="{t["bg"]}" stroke="{t["fg"]}" stroke-width="2.5"/><text x="62" y="{mid + 4}" font-size="11" font-weight="600" fill="{t["fg"]}" text-anchor="middle">sumith</text>')
     return svg(t, W, h, "\n".join(parts), "stack as a metro map")
 
 
-def hero(t):
+
+HERO = {
+    "a": ("Full stack engineer. I build things that scale and stay up.",
+          ["$ now shipping: RAG, LangGraph agents, MCP servers",
+           "$ stack: React, Angular, Node.js, Java, Python",
+           "$ ask me about: scalable architecture, clean APIs"]),
+    "b": ("I take products from first commit to production.",
+          ["> frontend, backend and the AI layer in between",
+           "> currently building agents with LangGraph and MCP",
+           "> based in Pune, shipping everywhere"]),
+}
+
+
+def hero(t, variant):
     h = 210
+    tagline, lines = HERO[variant]
     p = []
     for gx in range(40, W, 28):
         for gy in range(28, h - 10, 28):
             p.append(f'<circle cx="{gx}" cy="{gy}" r="0.9" fill="{t["border"]}"/>')
     p.append(f'<text x="40" y="84" font-family="{SANS}" font-size="40" font-weight="700" fill="{t["fg"]}">Sumith Prabhu</text>')
-    p.append(f'<text x="42" y="116" font-family="{SANS}" font-size="17" fill="{t["dim"]}">Full stack engineer. I build things that scale and stay up.</text>')
-    line = "$ now shipping: RAG, LangGraph agents, MCP servers"
-    p.append(f'<text x="42" y="162" font-size="13" fill="{ACCENT}">{line}</text>')
-    p.append(f'<rect x="{42 + len(line) * 7.85 + 4:.0f}" y="150" width="8" height="15" fill="{ACCENT}"><animate attributeName="opacity" values="1;1;0;0" dur="1.1s" repeatCount="indefinite"/></rect>')
-    nodes = {"ui": (560, 105), "api": (640, 105), "db": (720, 50), "ai": (720, 105), "web3": (720, 160), "prod": (800, 105)}
-    for a, b in (("ui", "api"), ("api", "db"), ("api", "ai"), ("api", "web3"), ("db", "prod"), ("ai", "prod"), ("web3", "prod")):
+    p.append(f'<text x="42" y="116" font-family="{SANS}" font-size="17" fill="{t["dim"]}">{tagline}</text>')
+    dur = 3.5 * len(lines)
+    for i, line in enumerate(lines):
+        on = 1 / len(lines)
+        p.append(f'<g opacity="{1 if i == 0 else 0}"><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;{on - 0.03:.3f};{on:.3f};1" dur="{dur}s" begin="{i * 3.5}s" repeatCount="indefinite"/>'
+                 f'<text x="42" y="162" font-size="13" fill="{ACCENT}">{line}</text>'
+                 f'<rect x="{42 + len(line) * 7.85 + 4:.0f}" y="150" width="8" height="15" fill="{ACCENT}"><animate attributeName="opacity" values="1;1;0;0" dur="1.1s" repeatCount="indefinite"/></rect></g>')
+    nodes = {"ui": (560, 105), "api": (640, 105), "db": (720, 50), "ai": (720, 105), "queue": (720, 160), "prod": (800, 105)}
+    for a, b in (("ui", "api"), ("api", "db"), ("api", "ai"), ("api", "queue"), ("db", "prod"), ("ai", "prod"), ("queue", "prod")):
         p.append(f'<line x1="{nodes[a][0]}" y1="{nodes[a][1]}" x2="{nodes[b][0]}" y2="{nodes[b][1]}" stroke="{t["border"]}" stroke-width="1.5"/>')
-    for k, route in enumerate(("db", "ai", "web3")):
+    for k, route in enumerate(("db", "ai", "queue")):
         pts = [nodes["ui"], nodes["api"], nodes[route], nodes["prod"]]
         d = "M" + " L".join(f"{x},{y}" for x, y in pts)
         p.append(f'<circle r="3.5" fill="{CAT[k * 2]}"><animateMotion dur="3.6s" begin="{k * 1.2}s" repeatCount="indefinite" path="{d}"/></circle>')
@@ -194,35 +218,6 @@ def hero(t):
     return svg(t, W, h, "\n".join(p), "Sumith Prabhu, full stack engineer")
 
 
-def boarding(t):
-    h = 200
-    p = [f'<path d="M0.5,10.5 a10,10 0 0 1 10,-10 h{W - 21} a10,10 0 0 1 10,10 v27 h-{W - 1} z" fill="{ACCENT}"/>',
-         f'<text x="24" y="25" font-size="12" font-weight="700" fill="#ffffff" letter-spacing="2">BOARDING PASS</text>',
-         f'<text x="{W - 24}" y="25" font-size="12" fill="#ffffff" text-anchor="end" letter-spacing="1">FLIGHT SP 2026</text>',
-         f'<line x1="630" y1="38" x2="630" y2="{h}" stroke="{t["border"]}" stroke-dasharray="4 5"/>']
-
-    def field(x, y, k, v, size=15):
-        return (f'<text x="{x}" y="{y}" font-size="9.5" fill="{t["dim"]}" letter-spacing="1">{k}</text>'
-                f'<text x="{x}" y="{y + size + 5}" font-size="{size}" font-weight="600" fill="{t["fg"]}">{v}</text>')
-    p.append(field(24, 62, "PASSENGER", "SUMITH PRABHU"))
-    p.append(field(250, 62, "CLASS", "FULL STACK"))
-    p.append(field(430, 62, "BASE", "PUNE, IN"))
-    p.append(field(24, 118, "FROM", "IDEA", 34))
-    p.append(field(250, 118, "TO", "PROD", 34))
-    p.append(f'<path d="M138,146 h84 m-10,-6 l10,6 l-10,6" fill="none" stroke="{ACCENT}" stroke-width="2"/>')
-    p.append(field(430, 118, "CARRY ON", "React · Node · LangGraph", 12))
-    p.append(field(430, 156, "FLYING SINCE", "2021", 12))
-    p.append(field(654, 62, "SEAT", "localhost:3000", 13))
-    x = 654
-    for i in range(46):
-        wd = 1 + hashlib.md5(f"b{i}".encode()).digest()[0] % 3
-        if i % 2 == 0:
-            p.append(f'<rect x="{x}" y="112" width="{wd}" height="58" fill="{t["fg"]}"/>')
-        x += wd + 1
-        if x > W - 26:
-            break
-    p.append(f'<text x="654" y="186" font-size="9" fill="{t["dim"]}" letter-spacing="1">NO LAYOVERS IN STAGING</text>')
-    return svg(t, W, h, "\n".join(p), "boarding pass: from idea to prod")
 
 
 def streak(days):
@@ -248,31 +243,11 @@ def tiles(t, total, weeks, year, new_repos):
     return svg(t, W, 88, "\n".join(p), "year in numbers", panel=False)
 
 
-def rhythm(t, weeks):
-    w, h, base = 410, 190, 150
-    names = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"]
-    tot, cnt = [0] * 7, [0] * 7
-    for wk in weeks:
-        for d, c in wk:
-            i = (dt.date.fromisoformat(d).weekday() + 1) % 7
-            tot[i] += c
-            cnt[i] += 1
-    avg = [tot[i] / cnt[i] if cnt[i] else 0 for i in range(7)]
-    order = [1, 2, 3, 4, 5, 6, 0]
-    top = max(avg) or 1
-    p = [head(t, w, "weekly rhythm", "avg per day")]
-    for k, i in enumerate(order):
-        bh = 92 * avg[i] / top
-        x = 32 + k * 51
-        hot = avg[i] == top
-        p.append(f'<rect x="{x}" y="{base - bh:.1f}" width="36" height="{bh:.1f}" rx="4" fill="{ACCENT if hot else t["off"]}"/>')
-        p.append(f'<text x="{x + 18}" y="{base - bh - 6:.1f}" font-size="10" fill="{t["fg"] if hot else t["dim"]}" text-anchor="middle">{avg[i]:.1f}</text>')
-        p.append(f'<text x="{x + 18}" y="{base + 17}" font-size="11" fill="{t["fg"] if hot else t["dim"]}" text-anchor="middle">{names[i]}</text>')
-    return svg(t, w, h, "\n".join(p), "contributions by weekday")
+
 
 
 def languages(t, repos, year):
-    w, h = 410, 190
+    w, h = W, 112
     totals = {}
     for r in repos:
         if r["pushed_at"][:4] != str(year):
@@ -287,21 +262,25 @@ def languages(t, repos, year):
     rows = top + ([("other", rest)] if rest else [])
     allb = sum(b for _, b in rows) or 1
     colors = CAT + [t["dim"]]
-    p = [head(t, w, "languages", f"public repos, {year}")]
-    p.append(f'<clipPath id="bar"><rect x="24" y="54" width="{w - 48}" height="14" rx="7"/></clipPath><g clip-path="url(#bar)">')
+    p = [head(t, w, "languages", f"public repos pushed in {year}")]
+    p.append(f'<clipPath id="bar"><rect x="24" y="52" width="{w - 48}" height="14" rx="7"/></clipPath><g clip-path="url(#bar)">')
     x = 24.0
     for i, (lang, b) in enumerate(rows):
         bw = (w - 48) * b / allb
-        p.append(f'<rect x="{x:.1f}" y="54" width="{bw + 0.5:.1f}" height="14" fill="{colors[i]}"/>')
+        p.append(f'<rect x="{x:.1f}" y="52" width="{bw + 0.5:.1f}" height="14" fill="{colors[i]}"/>')
         x += bw
     p.append("</g>")
+    cell = (w - 48) / len(rows)
     for i, (lang, b) in enumerate(rows):
-        cx, cy = 24 + (i % 2) * 186, 100 + (i // 2) * 28
-        p.append(f'<circle cx="{cx + 5}" cy="{cy - 4}" r="5" fill="{colors[i]}"/><text x="{cx + 18}" y="{cy}" font-size="12" fill="{t["fg"]}">{lang}</text><text x="{cx + 166}" y="{cy}" font-size="12" fill="{t["dim"]}" text-anchor="end">{100 * b / allb:.1f}%</text>')
+        cx = 24 + i * cell
+        p.append(f'<circle cx="{cx + 5:.1f}" cy="87" r="5" fill="{colors[i]}"/><text x="{cx + 16:.1f}" y="91" font-size="11.5" fill="{t["fg"]}">{lang[:10]} <tspan fill="{t["dim"]}">{100 * b / allb:.0f}%</tspan></text>')
     return svg(t, w, h, "\n".join(p), "language mix")
 
 
 LINKS = [("web", "sumith.fun"), ("x", "@SumithPrabhu_"), ("linkedin", "sumith-prabhu"), ("telegram", "sumithprabhu")]
+
+
+GHOST = {"web": "sumith.fun", "x": "x / twitter"}
 
 
 def link_button(t, key, text):
@@ -310,6 +289,13 @@ def link_button(t, key, text):
     body = (f'<path d="M10.5,0.5 h{kw - 10:.1f} v33 h-{kw - 10:.1f} a10,10 0 0 1 -10,-10 v-13 a10,10 0 0 1 10,-10 z" fill="{ACCENT}"/>'
             f'<text x="{kw / 2 + 1:.1f}" y="22" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">{key}</text>'
             f'<text x="{kw + 11:.1f}" y="22" font-size="12" fill="{t["fg"]}">{text}</text>')
+    return svg(t, w, 34, body, f"{key}: {text}")
+
+
+def ghost_button(t, key, text):
+    w = int(len(text) * 7.3 + 46)
+    body = (f'<text x="15" y="22" font-size="12" fill="{t["fg"]}">{text}</text>'
+            f'<path d="M{w - 24},22 l9,-9 m-7,0 h7 v7" fill="none" stroke="{ACCENT}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>')
     return svg(t, w, 34, body, f"{key}: {text}")
 
 
@@ -354,12 +340,14 @@ def main():
     for name, t in THEMES.items():
         out = {
             "skyline": skyline(total, weeks, year, t, name == "dark"),
-            "stack": stack(t), "metro": metro(t), "hero": hero(t), "boarding": boarding(t),
+            "stack": stack(t), "metro-hub": metro(t, True), "metro-plain": metro(t, False),
+            "hero-a": hero(t, "a"), "hero-b": hero(t, "b"),
             "tiles": tiles(t, total, weeks, year, new_repos),
-            "rhythm": rhythm(t, weeks), "languages": languages(t, repos, year),
+            "languages": languages(t, repos, year),
         }
         for key, text in LINKS:
             out[f"link-{key}"] = link_button(t, key, text)
+            out[f"ghost-{key}"] = ghost_button(t, key, GHOST.get(key, key))
         for k, v in out.items():
             (ASSETS / f"{k}-{name}.svg").write_text(v)
     readme = ROOT / "README.md"

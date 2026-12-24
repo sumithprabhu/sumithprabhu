@@ -23,27 +23,9 @@ Happy to talk about scalable architecture, clean APIs and anything LLM shaped. I
 
 ## Stack
 
-> **Lab note, the only open choice.** All three now hold the same 43 items. Keep one and I delete the other two.
-
-**B6 · stack map**
-
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg">
-  <img alt="stack map" src="assets/stack-light.svg" width="100%">
-</picture>
-
-**M1a · metro map from a "stack" hub**
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/metro-hub-dark.svg">
-  <img alt="stack as a metro map" src="assets/metro-hub-light.svg" width="100%">
-</picture>
-
-**M1b · metro map, no hub**
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/metro-plain-dark.svg">
-  <img alt="stack as a metro map" src="assets/metro-plain-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/metro-dark.svg">
+  <img alt="stack as a metro map" src="assets/metro-light.svg" width="100%">
 </picture>
 
 ## Now
@@ -67,7 +49,7 @@ Happy to talk about scalable architecture, clean APIs and anything LLM shaped. I
 - [docs: keep the hook secret locally and redeploy after changing it](https://github.com/sumithprabhu/demo-shop/pull/4) in `sumithprabhu/demo-shop`
 - [docs: say which branch deploys where](https://github.com/sumithprabhu/demo-shop/pull/3) in `sumithprabhu/demo-shop`
 
-<sub>refreshed 2026-12-24 14:00 UTC by a GitHub Action</sub>
+<sub>refreshed 2026-12-24 14:05 UTC by a GitHub Action</sub>
 <!-- NOW:END -->
 
 ## Languages
@@ -76,10 +58,6 @@ Happy to talk about scalable architecture, clean APIs and anything LLM shaped. I
   <source media="(prefers-color-scheme: dark)" srcset="assets/languages-dark.svg">
   <img alt="language mix" src="assets/languages-light.svg" width="100%">
 </picture>
-
-## Ask my README
-
-Curious about something? [Open an issue starting with `ask:`](https://github.com/sumithprabhu/sumithprabhu/issues/new?title=ask%3A+) and a bot answers from this profile, then closes it.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/skyline-dark.svg">

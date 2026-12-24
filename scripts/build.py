@@ -127,25 +127,6 @@ STACK = [
 ]
 
 
-def stack(t):
-    cw, ph, x_start, x_max = 7.3, 24, 150, W - 24
-    y, parts = 62, []
-    for group, items in STACK:
-        parts.append(f'<text x="24" y="{y + 16}" font-size="12" fill="{ACCENT}" font-weight="600">{group}/</text>')
-        x = x_start
-        for it in items:
-            pw = len(it) * cw + 20
-            if x + pw > x_max:
-                x, y = x_start, y + ph + 8
-            parts.append(f'<rect x="{x:.1f}" y="{y}" width="{pw:.1f}" height="{ph}" rx="6" fill="{t["block"]}" stroke="{t["border"]}"/><text x="{x + pw / 2:.1f}" y="{y + 16}" font-size="12" fill="{t["fg"]}" text-anchor="middle">{it}</text>')
-            x += pw + 8
-        parts.append(f'<line x1="24" y1="{y + ph + 9}" x2="{W - 24}" y2="{y + ph + 9}" stroke="{t["grid"]}"/>')
-        y += ph + 18
-    n = sum(len(i) for _, i in STACK)
-    parts.insert(0, head(t, W, "$ tree ~/stack", f"{len(STACK)} directories, {n} files"))
-    return svg(t, W, y + 2, "\n".join(parts), "stack map")
-
-
 def metro(t, hub):
     gap, top = 54, 86
     h, mid = top + (len(STACK) - 1) * gap + 44, top + (len(STACK) - 1) * gap / 2
@@ -316,7 +297,7 @@ def main():
     for name, t in THEMES.items():
         out = {
             "skyline": skyline(total, weeks, year, t, name == "dark"),
-            "stack": stack(t), "metro-hub": metro(t, True), "metro-plain": metro(t, False),
+            "metro": metro(t, False),
             "hero": hero(t),
             "tiles": tiles(t, total, weeks, year, new_repos),
             "languages": languages(t, repos, year),

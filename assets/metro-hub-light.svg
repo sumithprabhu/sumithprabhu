@@ -1,41 +1,67 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="280" viewBox="0 0 840 280" role="img" aria-label="stack as a metro map">
-<rect x="0.5" y="0.5" width="839" height="279" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="400" viewBox="0 0 840 400" role="img" aria-label="stack as a metro map">
+<rect x="0.5" y="0.5" width="839" height="399" rx="10" fill="#ffffff" stroke="#d0d7de"/>
 <g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">
-<text x="24" y="32" font-size="14" font-weight="600" fill="#1f2328">stack / metro map</text><text x="816" y="32" font-size="12" fill="#656d76" text-anchor="end">5 lines, 20 stations</text>
-<path d="M62,158 C112,158 112,74 162,74 L796,74" fill="none" stroke="#6C63FF" stroke-width="4" stroke-linecap="round"/>
-<rect x="792" y="66" width="5" height="16" rx="2" fill="#6C63FF"/>
-<rect x="150" y="64" width="76" height="20" rx="10" fill="#ffffff" stroke="#6C63FF" stroke-width="1.5"/><text x="188" y="78" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">frontend</text>
-<circle cx="300" cy="74" r="5" fill="#ffffff" stroke="#6C63FF" stroke-width="2.5"/><text x="300" y="63" font-size="11" fill="#1f2328" text-anchor="middle">React</text>
-<circle cx="453" cy="74" r="5" fill="#ffffff" stroke="#6C63FF" stroke-width="2.5"/><text x="453" y="63" font-size="11" fill="#1f2328" text-anchor="middle">Angular</text>
-<circle cx="607" cy="74" r="5" fill="#ffffff" stroke="#6C63FF" stroke-width="2.5"/><text x="607" y="63" font-size="11" fill="#1f2328" text-anchor="middle">Next.js</text>
-<circle cx="760" cy="74" r="5" fill="#ffffff" stroke="#6C63FF" stroke-width="2.5"/><text x="760" y="63" font-size="11" fill="#1f2328" text-anchor="middle">TypeScript</text>
-<path d="M62,158 C112,158 112,116 162,116 L796,116" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
-<rect x="792" y="108" width="5" height="16" rx="2" fill="#f59e0b"/>
-<rect x="150" y="106" width="76" height="20" rx="10" fill="#ffffff" stroke="#f59e0b" stroke-width="1.5"/><text x="188" y="120" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">backend</text>
-<circle cx="300" cy="116" r="5" fill="#ffffff" stroke="#f59e0b" stroke-width="2.5"/><text x="300" y="105" font-size="11" fill="#1f2328" text-anchor="middle">Node.js</text>
-<circle cx="453" cy="116" r="5" fill="#ffffff" stroke="#f59e0b" stroke-width="2.5"/><text x="453" y="105" font-size="11" fill="#1f2328" text-anchor="middle">Spring Boot</text>
-<circle cx="607" cy="116" r="5" fill="#ffffff" stroke="#f59e0b" stroke-width="2.5"/><text x="607" y="105" font-size="11" fill="#1f2328" text-anchor="middle">FastAPI</text>
-<circle cx="760" cy="116" r="5" fill="#ffffff" stroke="#f59e0b" stroke-width="2.5"/><text x="760" y="105" font-size="11" fill="#1f2328" text-anchor="middle">NestJS</text>
-<path d="M62,158 C112,158 112,158 162,158 L796,158" fill="none" stroke="#10b981" stroke-width="4" stroke-linecap="round"/>
-<rect x="792" y="150" width="5" height="16" rx="2" fill="#10b981"/>
-<rect x="150" y="148" width="76" height="20" rx="10" fill="#ffffff" stroke="#10b981" stroke-width="1.5"/><text x="188" y="162" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">data</text>
-<circle cx="300" cy="158" r="5" fill="#ffffff" stroke="#10b981" stroke-width="2.5"/><text x="300" y="147" font-size="11" fill="#1f2328" text-anchor="middle">PostgreSQL</text>
-<circle cx="453" cy="158" r="5" fill="#ffffff" stroke="#10b981" stroke-width="2.5"/><text x="453" y="147" font-size="11" fill="#1f2328" text-anchor="middle">MongoDB</text>
-<circle cx="607" cy="158" r="5" fill="#ffffff" stroke="#10b981" stroke-width="2.5"/><text x="607" y="147" font-size="11" fill="#1f2328" text-anchor="middle">Redis</text>
-<circle cx="760" cy="158" r="5" fill="#ffffff" stroke="#10b981" stroke-width="2.5"/><text x="760" y="147" font-size="11" fill="#1f2328" text-anchor="middle">Kafka</text>
-<path d="M62,158 C112,158 112,200 162,200 L796,200" fill="none" stroke="#ec4899" stroke-width="4" stroke-linecap="round"/>
-<rect x="792" y="192" width="5" height="16" rx="2" fill="#ec4899"/>
-<rect x="150" y="190" width="76" height="20" rx="10" fill="#ffffff" stroke="#ec4899" stroke-width="1.5"/><text x="188" y="204" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">ai</text>
-<circle cx="300" cy="200" r="5" fill="#ffffff" stroke="#ec4899" stroke-width="2.5"/><text x="300" y="189" font-size="11" fill="#1f2328" text-anchor="middle">RAG</text>
-<circle cx="453" cy="200" r="5" fill="#ffffff" stroke="#ec4899" stroke-width="2.5"/><text x="453" y="189" font-size="11" fill="#1f2328" text-anchor="middle">LangGraph</text>
-<circle cx="607" cy="200" r="5" fill="#ffffff" stroke="#ec4899" stroke-width="2.5"/><text x="607" y="189" font-size="11" fill="#1f2328" text-anchor="middle">MCP servers</text>
-<circle cx="760" cy="200" r="5" fill="#ffffff" stroke="#ec4899" stroke-width="2.5"/><text x="760" y="189" font-size="11" fill="#1f2328" text-anchor="middle">Vector DBs</text>
-<path d="M62,158 C112,158 112,242 162,242 L796,242" fill="none" stroke="#06b6d4" stroke-width="4" stroke-linecap="round"/>
-<rect x="792" y="234" width="5" height="16" rx="2" fill="#06b6d4"/>
-<rect x="150" y="232" width="76" height="20" rx="10" fill="#ffffff" stroke="#06b6d4" stroke-width="1.5"/><text x="188" y="246" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">web3</text>
-<circle cx="300" cy="242" r="5" fill="#ffffff" stroke="#06b6d4" stroke-width="2.5"/><text x="300" y="231" font-size="11" fill="#1f2328" text-anchor="middle">Solidity</text>
-<circle cx="453" cy="242" r="5" fill="#ffffff" stroke="#06b6d4" stroke-width="2.5"/><text x="453" y="231" font-size="11" fill="#1f2328" text-anchor="middle">Foundry</text>
-<circle cx="607" cy="242" r="5" fill="#ffffff" stroke="#06b6d4" stroke-width="2.5"/><text x="607" y="231" font-size="11" fill="#1f2328" text-anchor="middle">Hardhat</text>
-<circle cx="760" cy="242" r="5" fill="#ffffff" stroke="#06b6d4" stroke-width="2.5"/><text x="760" y="231" font-size="11" fill="#1f2328" text-anchor="middle">ethers.js</text>
-<circle cx="62" cy="158" r="26" fill="#ffffff" stroke="#1f2328" stroke-width="2.5"/><text x="62" y="162" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">sumith</text>
+<text x="24" y="32" font-size="14" font-weight="600" fill="#1f2328">stack / metro map</text><text x="816" y="32" font-size="12" fill="#656d76" text-anchor="end">6 lines, 43 stations</text>
+<path d="M62,221.0 C112,221.0 112,86 162,86 L806,86" fill="none" stroke="#6C63FF" stroke-width="4" stroke-linecap="round"/>
+<rect x="802" y="78" width="5" height="16" rx="2" fill="#6C63FF"/>
+<rect x="150" y="76" width="76" height="20" rx="10" fill="#ffffff" stroke="#6C63FF" stroke-width="1.5"/><text x="188" y="90" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">frontend</text>
+<circle cx="268" cy="86" r="5" fill="#ffffff" stroke="#6C63FF" stroke-width="2.5"/><text x="268" y="75" font-size="11" fill="#1f2328" text-anchor="middle">React</text>
+<circle cx="340" cy="86" r="5" fill="#ffffff" stroke="#6C63FF" stroke-width="2.5"/><text x="340" y="106" font-size="11" fill="#1f2328" text-anchor="middle">Angular</text>
+<circle cx="412" cy="86" r="5" fill="#ffffff" stroke="#6C63FF" stroke-width="2.5"/><text x="412" y="75" font-size="11" fill="#1f2328" text-anchor="middle">Next.js</text>
+<circle cx="484" cy="86" r="5" fill="#ffffff" stroke="#6C63FF" stroke-width="2.5"/><text x="484" y="106" font-size="11" fill="#1f2328" text-anchor="middle">TypeScript</text>
+<circle cx="556" cy="86" r="5" fill="#ffffff" stroke="#6C63FF" stroke-width="2.5"/><text x="556" y="75" font-size="11" fill="#1f2328" text-anchor="middle">Redux</text>
+<circle cx="628" cy="86" r="5" fill="#ffffff" stroke="#6C63FF" stroke-width="2.5"/><text x="628" y="106" font-size="11" fill="#1f2328" text-anchor="middle">NgRx</text>
+<circle cx="700" cy="86" r="5" fill="#ffffff" stroke="#6C63FF" stroke-width="2.5"/><text x="700" y="75" font-size="11" fill="#1f2328" text-anchor="middle">RxJS</text>
+<circle cx="772" cy="86" r="5" fill="#ffffff" stroke="#6C63FF" stroke-width="2.5"/><text x="772" y="106" font-size="11" fill="#1f2328" text-anchor="middle">Sass</text>
+<path d="M62,221.0 C112,221.0 112,140 162,140 L806,140" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+<rect x="802" y="132" width="5" height="16" rx="2" fill="#f59e0b"/>
+<rect x="150" y="130" width="76" height="20" rx="10" fill="#ffffff" stroke="#f59e0b" stroke-width="1.5"/><text x="188" y="144" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">backend</text>
+<circle cx="268" cy="140" r="5" fill="#ffffff" stroke="#f59e0b" stroke-width="2.5"/><text x="268" y="129" font-size="11" fill="#1f2328" text-anchor="middle">Node.js</text>
+<circle cx="340" cy="140" r="5" fill="#ffffff" stroke="#f59e0b" stroke-width="2.5"/><text x="340" y="160" font-size="11" fill="#1f2328" text-anchor="middle">NestJS</text>
+<circle cx="412" cy="140" r="5" fill="#ffffff" stroke="#f59e0b" stroke-width="2.5"/><text x="412" y="129" font-size="11" fill="#1f2328" text-anchor="middle">Express</text>
+<circle cx="484" cy="140" r="5" fill="#ffffff" stroke="#f59e0b" stroke-width="2.5"/><text x="484" y="160" font-size="11" fill="#1f2328" text-anchor="middle">Java</text>
+<circle cx="556" cy="140" r="5" fill="#ffffff" stroke="#f59e0b" stroke-width="2.5"/><text x="556" y="129" font-size="11" fill="#1f2328" text-anchor="middle">Spring Boot</text>
+<circle cx="628" cy="140" r="5" fill="#ffffff" stroke="#f59e0b" stroke-width="2.5"/><text x="628" y="160" font-size="11" fill="#1f2328" text-anchor="middle">Python</text>
+<circle cx="700" cy="140" r="5" fill="#ffffff" stroke="#f59e0b" stroke-width="2.5"/><text x="700" y="129" font-size="11" fill="#1f2328" text-anchor="middle">FastAPI</text>
+<circle cx="772" cy="140" r="5" fill="#ffffff" stroke="#f59e0b" stroke-width="2.5"/><text x="772" y="160" font-size="11" fill="#1f2328" text-anchor="middle">Django</text>
+<path d="M62,221.0 C112,221.0 112,194 162,194 L806,194" fill="none" stroke="#10b981" stroke-width="4" stroke-linecap="round"/>
+<rect x="802" y="186" width="5" height="16" rx="2" fill="#10b981"/>
+<rect x="150" y="184" width="76" height="20" rx="10" fill="#ffffff" stroke="#10b981" stroke-width="1.5"/><text x="188" y="198" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">data</text>
+<circle cx="268" cy="194" r="5" fill="#ffffff" stroke="#10b981" stroke-width="2.5"/><text x="268" y="183" font-size="11" fill="#1f2328" text-anchor="middle">PostgreSQL</text>
+<circle cx="340" cy="194" r="5" fill="#ffffff" stroke="#10b981" stroke-width="2.5"/><text x="340" y="214" font-size="11" fill="#1f2328" text-anchor="middle">MongoDB</text>
+<circle cx="412" cy="194" r="5" fill="#ffffff" stroke="#10b981" stroke-width="2.5"/><text x="412" y="183" font-size="11" fill="#1f2328" text-anchor="middle">MySQL</text>
+<circle cx="484" cy="194" r="5" fill="#ffffff" stroke="#10b981" stroke-width="2.5"/><text x="484" y="214" font-size="11" fill="#1f2328" text-anchor="middle">Cosmos DB</text>
+<circle cx="556" cy="194" r="5" fill="#ffffff" stroke="#10b981" stroke-width="2.5"/><text x="556" y="183" font-size="11" fill="#1f2328" text-anchor="middle">Redis</text>
+<circle cx="628" cy="194" r="5" fill="#ffffff" stroke="#10b981" stroke-width="2.5"/><text x="628" y="214" font-size="11" fill="#1f2328" text-anchor="middle">Elasticsearch</text>
+<circle cx="700" cy="194" r="5" fill="#ffffff" stroke="#10b981" stroke-width="2.5"/><text x="700" y="183" font-size="11" fill="#1f2328" text-anchor="middle">Kafka</text>
+<circle cx="772" cy="194" r="5" fill="#ffffff" stroke="#10b981" stroke-width="2.5"/><text x="772" y="214" font-size="11" fill="#1f2328" text-anchor="middle">GraphQL</text>
+<path d="M62,221.0 C112,221.0 112,248 162,248 L662,248" fill="none" stroke="#ec4899" stroke-width="4" stroke-linecap="round"/>
+<rect x="658" y="240" width="5" height="16" rx="2" fill="#ec4899"/>
+<rect x="150" y="238" width="76" height="20" rx="10" fill="#ffffff" stroke="#ec4899" stroke-width="1.5"/><text x="188" y="252" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">ai</text>
+<circle cx="268" cy="248" r="5" fill="#ffffff" stroke="#ec4899" stroke-width="2.5"/><text x="268" y="237" font-size="11" fill="#1f2328" text-anchor="middle">RAG</text>
+<circle cx="340" cy="248" r="5" fill="#ffffff" stroke="#ec4899" stroke-width="2.5"/><text x="340" y="268" font-size="11" fill="#1f2328" text-anchor="middle">LangGraph</text>
+<circle cx="412" cy="248" r="5" fill="#ffffff" stroke="#ec4899" stroke-width="2.5"/><text x="412" y="237" font-size="11" fill="#1f2328" text-anchor="middle">LangChain</text>
+<circle cx="484" cy="248" r="5" fill="#ffffff" stroke="#ec4899" stroke-width="2.5"/><text x="484" y="268" font-size="11" fill="#1f2328" text-anchor="middle">MCP servers</text>
+<circle cx="556" cy="248" r="5" fill="#ffffff" stroke="#ec4899" stroke-width="2.5"/><text x="556" y="237" font-size="11" fill="#1f2328" text-anchor="middle">Vector DBs</text>
+<circle cx="628" cy="248" r="5" fill="#ffffff" stroke="#ec4899" stroke-width="2.5"/><text x="628" y="268" font-size="11" fill="#1f2328" text-anchor="middle">Semantic search</text>
+<path d="M62,221.0 C112,221.0 112,302 162,302 L806,302" fill="none" stroke="#06b6d4" stroke-width="4" stroke-linecap="round"/>
+<rect x="802" y="294" width="5" height="16" rx="2" fill="#06b6d4"/>
+<rect x="150" y="292" width="76" height="20" rx="10" fill="#ffffff" stroke="#06b6d4" stroke-width="1.5"/><text x="188" y="306" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">infra</text>
+<circle cx="268" cy="302" r="5" fill="#ffffff" stroke="#06b6d4" stroke-width="2.5"/><text x="268" y="291" font-size="11" fill="#1f2328" text-anchor="middle">AWS</text>
+<circle cx="340" cy="302" r="5" fill="#ffffff" stroke="#06b6d4" stroke-width="2.5"/><text x="340" y="322" font-size="11" fill="#1f2328" text-anchor="middle">Docker</text>
+<circle cx="412" cy="302" r="5" fill="#ffffff" stroke="#06b6d4" stroke-width="2.5"/><text x="412" y="291" font-size="11" fill="#1f2328" text-anchor="middle">Kubernetes</text>
+<circle cx="484" cy="302" r="5" fill="#ffffff" stroke="#06b6d4" stroke-width="2.5"/><text x="484" y="322" font-size="11" fill="#1f2328" text-anchor="middle">Linux</text>
+<circle cx="556" cy="302" r="5" fill="#ffffff" stroke="#06b6d4" stroke-width="2.5"/><text x="556" y="291" font-size="11" fill="#1f2328" text-anchor="middle">GitHub Actions</text>
+<circle cx="628" cy="302" r="5" fill="#ffffff" stroke="#06b6d4" stroke-width="2.5"/><text x="628" y="322" font-size="11" fill="#1f2328" text-anchor="middle">GitLab CI</text>
+<circle cx="700" cy="302" r="5" fill="#ffffff" stroke="#06b6d4" stroke-width="2.5"/><text x="700" y="291" font-size="11" fill="#1f2328" text-anchor="middle">Cypress</text>
+<circle cx="772" cy="302" r="5" fill="#ffffff" stroke="#06b6d4" stroke-width="2.5"/><text x="772" y="322" font-size="11" fill="#1f2328" text-anchor="middle">Jest</text>
+<path d="M62,221.0 C112,221.0 112,356 162,356 L590,356" fill="none" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/>
+<rect x="586" y="348" width="5" height="16" rx="2" fill="#ef4444"/>
+<rect x="150" y="346" width="76" height="20" rx="10" fill="#ffffff" stroke="#ef4444" stroke-width="1.5"/><text x="188" y="360" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">web3</text>
+<circle cx="268" cy="356" r="5" fill="#ffffff" stroke="#ef4444" stroke-width="2.5"/><text x="268" y="345" font-size="11" fill="#1f2328" text-anchor="middle">Solidity</text>
+<circle cx="340" cy="356" r="5" fill="#ffffff" stroke="#ef4444" stroke-width="2.5"/><text x="340" y="376" font-size="11" fill="#1f2328" text-anchor="middle">Foundry</text>
+<circle cx="412" cy="356" r="5" fill="#ffffff" stroke="#ef4444" stroke-width="2.5"/><text x="412" y="345" font-size="11" fill="#1f2328" text-anchor="middle">Hardhat</text>
+<circle cx="484" cy="356" r="5" fill="#ffffff" stroke="#ef4444" stroke-width="2.5"/><text x="484" y="376" font-size="11" fill="#1f2328" text-anchor="middle">ethers.js</text>
+<circle cx="556" cy="356" r="5" fill="#ffffff" stroke="#ef4444" stroke-width="2.5"/><text x="556" y="345" font-size="11" fill="#1f2328" text-anchor="middle">OpenZeppelin</text>
+<circle cx="62" cy="221.0" r="26" fill="#ffffff" stroke="#1f2328" stroke-width="2.5"/><text x="62" y="225.0" font-size="12" font-weight="600" fill="#1f2328" text-anchor="middle">stack</text>
 </g></svg>

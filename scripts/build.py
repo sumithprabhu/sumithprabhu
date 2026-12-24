@@ -146,78 +146,54 @@ def stack(t):
     return svg(t, W, y + 2, "\n".join(parts), "stack map")
 
 
-METRO = [
-    ("frontend", ["React", "Angular", "Next.js", "TypeScript"]),
-    ("backend", ["Node.js", "Spring Boot", "FastAPI", "NestJS"]),
-    ("data", ["PostgreSQL", "MongoDB", "Redis", "Kafka"]),
-    ("ai", ["RAG", "LangGraph", "MCP servers", "Vector DBs"]),
-    ("web3", ["Solidity", "Foundry", "Hardhat", "ethers.js"]),
-]
-
-
-
 def metro(t, hub):
-    h, mid = 280, 158
-    n = sum(len(x) for _, x in METRO)
-    parts = [head(t, W, "stack / metro map", f"{len(METRO)} lines, {n} stations")]
-    for i, (name, stops) in enumerate(METRO):
-        y, c = 74 + i * 42, CAT[i]
-        if hub:
-            d, px, x0, x1 = f"M62,{mid} C112,{mid} 112,{y} 162,{y} L796,{y}", 150, 300, 760
-        else:
-            d, px, x0, x1 = f"M70,{y} L796,{y}", 30, 200, 760
+    gap, top = 54, 86
+    h, mid = top + (len(STACK) - 1) * gap + 44, top + (len(STACK) - 1) * gap / 2
+    colors = CAT + ["#ef4444"]
+    n = sum(len(x) for _, x in STACK)
+    parts = [head(t, W, "stack / metro map", f"{len(STACK)} lines, {n} stations")]
+    for i, (name, stops) in enumerate(STACK):
+        y, c = top + i * gap, colors[i % len(colors)]
+        px, x0, x1 = (150, 268, 772) if hub else (30, 150, 772)
+        end = x0 + (len(stops) - 1) * (x1 - x0) / 7 + 34
+        d = f"M62,{mid} C112,{mid} 112,{y} 162,{y} L{end:.0f},{y}" if hub else f"M70,{y} L{end:.0f},{y}"
         parts.append(f'<path d="{d}" fill="none" stroke="{c}" stroke-width="4" stroke-linecap="round"/>')
-        parts.append(f'<rect x="792" y="{y - 8}" width="5" height="16" rx="2" fill="{c}"/>')
+        parts.append(f'<rect x="{end - 4:.0f}" y="{y - 8}" width="5" height="16" rx="2" fill="{c}"/>')
         parts.append(f'<rect x="{px}" y="{y - 10}" width="76" height="20" rx="10" fill="{t["bg"]}" stroke="{c}" stroke-width="1.5"/><text x="{px + 38}" y="{y + 4}" font-size="11" font-weight="600" fill="{t["fg"]}" text-anchor="middle">{name}</text>')
+        step = (x1 - x0) / 7
         for j, s in enumerate(stops):
-            x = x0 + j * ((x1 - x0) / (len(stops) - 1))
-            parts.append(f'<circle cx="{x:.0f}" cy="{y}" r="5" fill="{t["bg"]}" stroke="{c}" stroke-width="2.5"/><text x="{x:.0f}" y="{y - 11}" font-size="11" fill="{t["fg"]}" text-anchor="middle">{s}</text>')
+            x = x0 + j * step
+            ty = y - 11 if j % 2 == 0 else y + 20
+            parts.append(f'<circle cx="{x:.0f}" cy="{y}" r="5" fill="{t["bg"]}" stroke="{c}" stroke-width="2.5"/><text x="{x:.0f}" y="{ty}" font-size="11" fill="{t["fg"]}" text-anchor="middle">{s}</text>')
     if hub:
-        parts.append(f'<circle cx="62" cy="{mid}" r="26" fill="{t["bg"]}" stroke="{t["fg"]}" stroke-width="2.5"/><text x="62" y="{mid + 4}" font-size="11" font-weight="600" fill="{t["fg"]}" text-anchor="middle">sumith</text>')
+        parts.append(f'<circle cx="62" cy="{mid}" r="26" fill="{t["bg"]}" stroke="{t["fg"]}" stroke-width="2.5"/><text x="62" y="{mid + 4}" font-size="12" font-weight="600" fill="{t["fg"]}" text-anchor="middle">stack</text>')
     return svg(t, W, h, "\n".join(parts), "stack as a metro map")
 
 
-
-HERO = {
-    "a": ("Full stack engineer. I build things that scale and stay up.",
-          ["$ now shipping: RAG, LangGraph agents, MCP servers",
-           "$ stack: React, Angular, Node.js, Java, Python",
-           "$ ask me about: scalable architecture, clean APIs"]),
-    "b": ("I take products from first commit to production.",
-          ["> frontend, backend and the AI layer in between",
-           "> currently building agents with LangGraph and MCP",
-           "> based in Pune, shipping everywhere"]),
-}
+HERO_TAGLINE = "Full stack engineer. I take products from first commit to production."
+HERO_LINES = [
+    "$ currently building: agents with LangGraph and MCP",
+    "$ ask me about: scalable architecture, clean APIs",
+    "$ stack: React, Angular, Node.js, Java, Python",
+]
 
 
-def hero(t, variant):
-    h = 210
-    tagline, lines = HERO[variant]
+def hero(t):
+    h, cx = 196, W / 2
     p = []
-    for gx in range(40, W, 28):
+    for gx in range(28, W, 28):
         for gy in range(28, h - 10, 28):
             p.append(f'<circle cx="{gx}" cy="{gy}" r="0.9" fill="{t["border"]}"/>')
-    p.append(f'<text x="40" y="84" font-family="{SANS}" font-size="40" font-weight="700" fill="{t["fg"]}">Sumith Prabhu</text>')
-    p.append(f'<text x="42" y="116" font-family="{SANS}" font-size="17" fill="{t["dim"]}">{tagline}</text>')
-    dur = 3.5 * len(lines)
-    for i, line in enumerate(lines):
-        on = 1 / len(lines)
+    p.append(f'<text x="{cx}" y="78" font-family="{SANS}" font-size="42" font-weight="700" fill="{t["fg"]}" text-anchor="middle">Sumith Prabhu</text>')
+    p.append(f'<text x="{cx}" y="110" font-family="{SANS}" font-size="17" fill="{t["dim"]}" text-anchor="middle">{HERO_TAGLINE}</text>')
+    p.append(f'<rect x="{cx - 230}" y="134" width="460" height="34" rx="8" fill="{t["block"]}" stroke="{t["border"]}"/>')
+    dur, on = 3.5 * len(HERO_LINES), 1 / len(HERO_LINES)
+    for i, line in enumerate(HERO_LINES):
+        half = len(line) * 7.85 / 2
         p.append(f'<g opacity="{1 if i == 0 else 0}"><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;{on - 0.03:.3f};{on:.3f};1" dur="{dur}s" begin="{i * 3.5}s" repeatCount="indefinite"/>'
-                 f'<text x="42" y="162" font-size="13" fill="{ACCENT}">{line}</text>'
-                 f'<rect x="{42 + len(line) * 7.85 + 4:.0f}" y="150" width="8" height="15" fill="{ACCENT}"><animate attributeName="opacity" values="1;1;0;0" dur="1.1s" repeatCount="indefinite"/></rect></g>')
-    nodes = {"ui": (560, 105), "api": (640, 105), "db": (720, 50), "ai": (720, 105), "queue": (720, 160), "prod": (800, 105)}
-    for a, b in (("ui", "api"), ("api", "db"), ("api", "ai"), ("api", "queue"), ("db", "prod"), ("ai", "prod"), ("queue", "prod")):
-        p.append(f'<line x1="{nodes[a][0]}" y1="{nodes[a][1]}" x2="{nodes[b][0]}" y2="{nodes[b][1]}" stroke="{t["border"]}" stroke-width="1.5"/>')
-    for k, route in enumerate(("db", "ai", "queue")):
-        pts = [nodes["ui"], nodes["api"], nodes[route], nodes["prod"]]
-        d = "M" + " L".join(f"{x},{y}" for x, y in pts)
-        p.append(f'<circle r="3.5" fill="{CAT[k * 2]}"><animateMotion dur="3.6s" begin="{k * 1.2}s" repeatCount="indefinite" path="{d}"/></circle>')
-    for name, (x, y) in nodes.items():
-        edge = ACCENT if name == "prod" else t["border"]
-        p.append(f'<circle cx="{x}" cy="{y}" r="19" fill="{t["block"]}" stroke="{edge}" stroke-width="1.5"/><text x="{x}" y="{y + 4}" font-size="10.5" fill="{t["fg"]}" text-anchor="middle">{name}</text>')
+                 f'<text x="{cx - 6}" y="156" font-size="13" fill="{ACCENT}" text-anchor="middle">{line}</text>'
+                 f'<rect x="{cx - 6 + half + 4:.0f}" y="144" width="8" height="15" fill="{ACCENT}"><animate attributeName="opacity" values="1;1;0;0" dur="1.1s" repeatCount="indefinite"/></rect></g>')
     return svg(t, W, h, "\n".join(p), "Sumith Prabhu, full stack engineer")
-
-
 
 
 def streak(days):
@@ -341,13 +317,12 @@ def main():
         out = {
             "skyline": skyline(total, weeks, year, t, name == "dark"),
             "stack": stack(t), "metro-hub": metro(t, True), "metro-plain": metro(t, False),
-            "hero-a": hero(t, "a"), "hero-b": hero(t, "b"),
+            "hero": hero(t),
             "tiles": tiles(t, total, weeks, year, new_repos),
             "languages": languages(t, repos, year),
         }
         for key, text in LINKS:
             out[f"link-{key}"] = link_button(t, key, text)
-            out[f"ghost-{key}"] = ghost_button(t, key, GHOST.get(key, key))
         for k, v in out.items():
             (ASSETS / f"{k}-{name}.svg").write_text(v)
     readme = ROOT / "README.md"

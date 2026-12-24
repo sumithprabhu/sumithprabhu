@@ -33,6 +33,11 @@ Happy to talk about scalable architecture, clean APIs and anything LLM shaped. I
   <img alt="stack as a metro map" src="assets/metro-light.svg" width="100%">
 </picture>
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/skyline-dark.svg">
+  <img alt="contribution skyline" src="assets/skyline-light.svg" width="100%">
+</picture>
+
 ## Now
 
 <!-- NOW:START -->
@@ -56,8 +61,3 @@ Happy to talk about scalable architecture, clean APIs and anything LLM shaped. I
 
 <sub>refreshed 2026-12-24 14:05 UTC by a GitHub Action</sub>
 <!-- NOW:END -->
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/skyline-dark.svg">
-  <img alt="contribution skyline" src="assets/skyline-light.svg" width="100%">
-</picture>

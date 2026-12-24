@@ -1,114 +1,315 @@
-<!-- ====== HEADER ====== -->
-<h1 align="center">
-  <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&weight=600&size=28&duration=3000&pause=1000&color=6C63FF&center=true&vCenter=true&width=800&lines=Hi+there%2C+I'm+Sumith+Prabhu+%F0%9F%91%8B;Full+Stack+Engineer;I+build+scalable+web+applications;Frontend+%E2%80%A2+Backend+%E2%80%A2+AI%2FLLM" alt="Typing SVG" />
-</h1>
+> **README lab.** Every idea from the list is below, numbered. Tell me which numbers stay and I'll cut the rest into the real profile.
 
-<p align="center">
-  <a href="https://twitter.com/SumithPrabhu_" target="_blank"><img src="https://img.shields.io/badge/Twitter-1DA1F2?style=for-the-badge&logo=twitter&logoColor=white" alt="Twitter"/></a>
-  <a href="https://www.linkedin.com/in/sumith-prabhu/" target="_blank"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
-  <a href="https://t.me/sumithprabhu" target="_blank"><img src="https://img.shields.io/badge/Telegram-26A5E4?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram"/></a>
-  <a href="https://sumith.fun" target="_blank"><img src="https://img.shields.io/badge/Website-6C63FF?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Website"/></a>
-  <img src="https://komarev.com/ghpvc/?username=sumithprabhu&style=for-the-badge&color=6C63FF" alt="Profile views"/>
-</p>
+---
 
-<img align="right" src="https://media.giphy.com/media/YRMb6dd7zprS00JdGZ/giphy.gif" width="230" alt="coding gif"/>
+## A1 · `man sumith`
 
-<!-- ====== ABOUT ====== -->
-## 🚀 About Me
+```text
+SUMITH(1)                     Engineer's Manual                     SUMITH(1)
 
-- 🧑‍💻 &nbsp;**Full stack engineer** who designs and ships **scalable, production grade applications**
-- ⚡ &nbsp;Comfortable across the whole stack: **React & Angular** in front, **Node.js, Java & Python** behind
-- 🤖 &nbsp;Building with **AI / LLMs** using RAG, LangGraph & MCP servers
-- 🗣️ &nbsp;Fluent in **Hindi, English & Marathi**
-- 💬 &nbsp;Let's talk **scalable architecture, clean APIs & AI driven apps**
+NAME
+       sumith - full stack engineer, ships scalable production apps
 
-<br clear="right"/>
+SYNOPSIS
+       sumith [--frontend] [--backend] [--ai] [--web3] <problem>
 
-<!-- ====== TECH STACK ====== -->
-## 🛠️ Tech Stack
+DESCRIPTION
+       Designs and ships production grade applications across the whole
+       stack. React and Angular in front, Node.js, Java and Python behind.
+       Currently building with LLMs: RAG, LangGraph and MCP servers.
 
-**Frontend**
+OPTIONS
+       --frontend    React, Angular, Next.js, TypeScript
+       --backend     Node.js, NestJS, Spring Boot, FastAPI
+       --ai          RAG pipelines, LangGraph agents, MCP servers
+       --web3        Solidity, Foundry, Hardhat
+       --lang=LANG   hi, en, mr
 
-![Angular](https://img.shields.io/badge/Angular-DD0031?style=for-the-badge&logo=angular&logoColor=white)
-![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
-![Redux](https://img.shields.io/badge/Redux-764ABC?style=for-the-badge&logo=redux&logoColor=white)
-![RxJS](https://img.shields.io/badge/RxJS-B7178C?style=for-the-badge&logo=reactivex&logoColor=white)
-![NgRx](https://img.shields.io/badge/NgRx-BA2BD2?style=for-the-badge&logo=ngrx&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css&logoColor=white)
-![Sass](https://img.shields.io/badge/Sass-CC6699?style=for-the-badge&logo=sass&logoColor=white)
-![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
+ENVIRONMENT
+       LOCATION      Pune, India
+       EDITOR        whatever has the terminal open
 
-**Backend**
+BUGS
+       Starts a new side project before naming the last one.
+       Known to refactor at 2 am. Will not fix.
 
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
-![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
-![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Django](https://img.shields.io/badge/Django-092E20?style=for-the-badge&logo=django&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
-![NestJS](https://img.shields.io/badge/NestJS-E0234E?style=for-the-badge&logo=nestjs&logoColor=white)
-![Express.js](https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white)
+SEE ALSO
+       sumith.fun(7), twitter(@SumithPrabhu_), linkedin(sumith-prabhu),
+       telegram(sumithprabhu)
+```
 
-**APIs, Data & Messaging**
+---
 
-![REST APIs](https://img.shields.io/badge/REST_APIs-005571?style=for-the-badge&logoColor=white)
-![GraphQL](https://img.shields.io/badge/GraphQL-E10098?style=for-the-badge&logo=graphql&logoColor=white)
-![JWT / OAuth](https://img.shields.io/badge/JWT_%2F_OAuth-000000?style=for-the-badge&logo=jsonwebtokens&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
-![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
-![Cosmos DB](https://img.shields.io/badge/Cosmos_DB-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white)
-![Redis](https://img.shields.io/badge/Redis-FF4438?style=for-the-badge&logo=redis&logoColor=white)
-![Elasticsearch](https://img.shields.io/badge/Elasticsearch-005571?style=for-the-badge&logo=elasticsearch&logoColor=white)
-![Apache Kafka](https://img.shields.io/badge/Apache_Kafka-231F20?style=for-the-badge&logo=apachekafka&logoColor=white)
+## A2 · Profile as an API response
 
-**AI / LLM**
+```http
+GET /v1/engineers/sumithprabhu HTTP/1.1
+Host: api.sumith.fun
+Accept: application/json
 
-![LangChain](https://img.shields.io/badge/LangChain-1C3C3C?style=for-the-badge&logo=langchain&logoColor=white)
-![LangGraph](https://img.shields.io/badge/LangGraph-1C3C3C?style=for-the-badge&logo=langchain&logoColor=white)
-![RAG](https://img.shields.io/badge/RAG-097969?style=for-the-badge&logoColor=white)
-![Semantic Search](https://img.shields.io/badge/Semantic_Search-0EA5E9?style=for-the-badge&logoColor=white)
-![Vector Databases](https://img.shields.io/badge/Vector_Databases-8B5CF6?style=for-the-badge&logoColor=white)
-![MCP Servers](https://img.shields.io/badge/MCP_Servers-111827?style=for-the-badge&logoColor=white)
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+Cache-Control: no-cache, still-learning
+X-Powered-By: chai
+X-RateLimit-Limit: 24h/day
+X-RateLimit-Remaining: depends-on-the-sprint
+```
 
-**DevOps, Tools & Testing**
+```json
+{
+  "name": "Sumith Prabhu",
+  "role": "Full Stack Engineer",
+  "location": "Pune, IN",
+  "stack": {
+    "frontend": ["React", "Angular", "Next.js", "TypeScript"],
+    "backend": ["Node.js", "NestJS", "Java / Spring Boot", "Python / FastAPI"],
+    "data": ["PostgreSQL", "MongoDB", "Redis", "Kafka", "Elasticsearch"],
+    "ai": ["RAG", "LangGraph", "MCP servers", "vector search"],
+    "web3": ["Solidity", "Foundry", "Hardhat"]
+  },
+  "speaks": ["hi", "en", "mr"],
+  "open_to": ["scalable architecture", "clean APIs", "AI driven apps"],
+  "links": {
+    "web": "https://sumith.fun",
+    "twitter": "https://twitter.com/SumithPrabhu_",
+    "linkedin": "https://www.linkedin.com/in/sumith-prabhu/",
+    "telegram": "https://t.me/sumithprabhu"
+  },
+  "_meta": { "deprecated": false, "breaking_changes": "occasionally" }
+}
+```
 
-![AWS](https://img.shields.io/badge/AWS-232F3E?style=for-the-badge&logo=amazonaws&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
-![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white)
-![Linux](https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)
-![GitLab CI/CD](https://img.shields.io/badge/GitLab_CI%2FCD-FC6D26?style=for-the-badge&logo=gitlab&logoColor=white)
-![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)
-![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
-![Cypress](https://img.shields.io/badge/Cypress-69D3A7?style=for-the-badge&logo=cypress&logoColor=white)
-![Jest](https://img.shields.io/badge/Jest-C21325?style=for-the-badge&logo=jest&logoColor=white)
+---
 
-**Web3**
+## A3 · System architecture of me
 
-![Solidity](https://img.shields.io/badge/Solidity-363636?style=for-the-badge&logo=solidity&logoColor=white)
-![Ethereum](https://img.shields.io/badge/Ethereum-3C3C3D?style=for-the-badge&logo=ethereum&logoColor=white)
-![Hardhat](https://img.shields.io/badge/Hardhat-FFF100?style=for-the-badge&logoColor=black)
-![Foundry](https://img.shields.io/badge/Foundry-2C2C2C?style=for-the-badge&logoColor=white)
-![ethers.js](https://img.shields.io/badge/ethers.js-2535A0?style=for-the-badge&logo=ethers&logoColor=white)
-![OpenZeppelin](https://img.shields.io/badge/OpenZeppelin-4E5EE4?style=for-the-badge&logo=openzeppelin&logoColor=white)
+```mermaid
+flowchart LR
+    V([visitor]) -->|problem| FE
 
-<!-- ====== GITHUB STATS ====== -->
-## 📊 GitHub Stats
+    subgraph FE [frontend]
+        direction TB
+        R[React / Next.js]
+        A[Angular / NgRx]
+    end
 
-<p align="center">
-  <img src="https://streak-stats.demolab.com?user=sumithprabhu&hide_border=true&theme=dark&ring=6C63FF&fire=6C63FF&currStreakLabel=6C63FF&sideLabels=c9d1d9" alt="streak"/>
-</p>
+    subgraph BE [backend]
+        direction TB
+        N[Node.js / NestJS]
+        J[Java / Spring Boot]
+        P[Python / FastAPI]
+    end
 
-<!-- ====== SNAKE ====== -->
+    subgraph AI [ai layer]
+        direction TB
+        G[LangGraph agents]
+        RAG[RAG pipeline]
+        M[MCP servers]
+    end
+
+    subgraph W3 [web3]
+        direction TB
+        S[Solidity]
+        F[Foundry / Hardhat]
+    end
+
+    FE -->|REST / GraphQL| BE
+    BE --> DB[(PostgreSQL / MongoDB)]
+    BE --> C[(Redis)]
+    BE -->|events| K[[Kafka]]
+    BE --> AI
+    RAG --> VDB[(vector db)]
+    BE --> W3
+    BE -->|docker, k8s, aws| SHIP([shipped])
+```
+
+---
+
+## A4 · Career as a `git log`
+
+> The entries are built from public GitHub data. Swap in real job and project milestones.
+
+```text
+$ git log --oneline --graph sumith
+
+* a2026f2 (HEAD -> main) feat(ai): agents, RAG and MCP servers in production shape
+* 9c40e13 feat(web3): HashChain402, pay per API call for AI agents
+* 71be0d4 perf: 3,000+ contributions in 2026, 19 new repos
+* 5e2d9aa feat(hackathons): HackMoney 2026
+* 3b1f7c6 feat(hackathons): EthOnline 2025
+* 1d0a4e8 refactor!: frontend dev becomes full stack
+|         BREAKING CHANGE: now also responsible for the database
+* 0000001 init: first commit, october 2021
+```
+
+---
+
+## B5 · Stack as `package.json`
+
+> Versions are placeholders. They get funnier and more honest with real years of use.
+
+```json
+{
+  "name": "sumith",
+  "version": "2026.12.0",
+  "description": "full stack engineer",
+  "main": "backend/index.ts",
+  "scripts": {
+    "start": "chai && code .",
+    "build": "design && ship",
+    "test": "cypress run && jest",
+    "deploy": "docker build . && kubectl apply -f ."
+  },
+  "dependencies": {
+    "react": "latest",
+    "angular": "lts",
+    "next": "latest",
+    "typescript": "strict",
+    "node": "lts",
+    "nestjs": "stable",
+    "spring-boot": "stable",
+    "fastapi": "stable",
+    "postgresql": "stable",
+    "mongodb": "stable",
+    "redis": "stable",
+    "kafka": "stable"
+  },
+  "devDependencies": {
+    "langgraph": "next",
+    "rag": "next",
+    "mcp-servers": "next",
+    "solidity": "^0.8",
+    "foundry": "nightly"
+  },
+  "peerDependencies": {
+    "chai": ">=2 cups/day"
+  },
+  "engines": { "sleep": ">=6h" },
+  "license": "MIT"
+}
+```
+
+---
+
+## B6 · Hand drawn stack map
+
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/sumithprabhu/sumithprabhu/output/github-contribution-grid-snake-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/sumithprabhu/sumithprabhu/output/github-contribution-grid-snake.svg">
-  <img alt="github contribution snake" src="https://raw.githubusercontent.com/sumithprabhu/sumithprabhu/output/github-contribution-grid-snake.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg">
+  <img alt="stack map" src="assets/stack-light.svg" width="100%">
 </picture>
 
-<p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=6C63FF&height=100&section=footer" width="100%"/>
-</p>
+---
+
+## C7 · Self updating "now" panel
+
+<!-- NOW:START -->
+**Recently pushed**
+
+| repo | language | last push |
+| --- | --- | --- |
+| [Parley-Protocol](https://github.com/sumithprabhu/Parley-Protocol) | TypeScript | 2026-12-24 |
+| [Warden](https://github.com/sumithprabhu/Warden) | TypeScript | 2026-12-24 |
+| [Terrace](https://github.com/sumithprabhu/Terrace) | JavaScript | 2026-12-24 |
+| [Corpus](https://github.com/sumithprabhu/Corpus) | TypeScript | 2026-12-24 |
+| [scout](https://github.com/sumithprabhu/scout) | TypeScript | 2026-12-24 |
+
+**Last commit** in `Parley-Protocol`: [`chore: update todo list (2026-09-24)`](https://github.com/sumithprabhu/Parley-Protocol/commit/96eccf8b3108fd4ece7ed2419e943fc811b51ceb)
+
+**Latest merged PRs**
+
+- [[PRODUCT-18162] Admin Dashboard for tracker: Improve Productivity Data Visualiza](https://github.com/M32-AI/pulsr-web/pull/29) in `M32-AI/pulsr-web`
+- [docs: keep the hook secret locally and redeploy after changing it](https://github.com/sumithprabhu/demo-shop/pull/4) in `sumithprabhu/demo-shop`
+- [docs: say which branch deploys where](https://github.com/sumithprabhu/demo-shop/pull/3) in `sumithprabhu/demo-shop`
+
+<sub>generated 2026-12-24 13:26 UTC by <code>scripts/build.py</code></sub>
+<!-- NOW:END -->
+
+---
+
+## C8 · My own contribution visual
+
+**C8a · skyline** (one building per week, the tallest gets the antenna)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/skyline-dark.svg">
+  <img alt="contribution skyline" src="assets/skyline-light.svg" width="100%">
+</picture>
+
+**C8b · oscilloscope** (one sample per day)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/scope-dark.svg">
+  <img alt="contribution signal" src="assets/scope-light.svg" width="100%">
+</picture>
+
+---
+
+## C9 · Ask my README
+
+> Mock only. The real version needs an LLM API key in the repo secrets, so nothing is wired yet.
+
+```text
+$ ask sumith "have you shipped RAG to production?"
+> opening issue... an action reads the question, answers from this
+> profile and the public repos, replies on the issue and closes it.
+```
+
+[`▶ ask a question`](https://github.com/sumithprabhu/sumithprabhu/issues/new?title=ask%3A+&labels=ask)
+
+---
+
+## C10 · Guestbook and "what should I build next"
+
+> Mock only. The links open a prefilled issue, but the tally is not automated yet.
+
+| vote | idea | votes |
+| --- | --- | --- |
+| [`+1`](https://github.com/sumithprabhu/sumithprabhu/issues/new?title=vote%3A+mcp-server&labels=vote) | an MCP server for something nobody asked for | 0 |
+| [`+1`](https://github.com/sumithprabhu/sumithprabhu/issues/new?title=vote%3A+rag-starter&labels=vote) | a RAG starter that is not a toy | 0 |
+| [`+1`](https://github.com/sumithprabhu/sumithprabhu/issues/new?title=vote%3A+agent-payments&labels=vote) | more agent payment experiments | 0 |
+
+[`✍ sign the guestbook`](https://github.com/sumithprabhu/sumithprabhu/issues/new?title=guestbook%3A+&labels=guestbook)
+
+---
+
+## D11 · Status page
+
+```text
+sumith.status                                   all systems operational
+
+  frontend      ████████████████████  operational
+  backend       ████████████████████  operational
+  ai layer      ████████████████░░░░  shipping experiments
+  chai          ██████░░░░░░░░░░░░░░  degraded, refill scheduled
+  sleep         ███████████░░░░░░░░░  partial outage
+
+  uptime (2026)  99.9%      last incident: deployed on a friday
+```
+
+---
+
+## D12 · Sign off
+
+```ts
+// TODO: write a better footer
+// FIXME: stop starting new repos before finishing the old ones
+export default sumith;
+```
+
+---
+
+## D13 · Easter egg
+
+<details>
+<summary><code>sudo make me a sandwich</code></summary>
+
+<br>
+
+```text
+[sudo] password for visitor: ********
+visitor is not in the sudoers file. This incident will be reported.
+```
+
+You found it. Say hi on [Telegram](https://t.me/sumithprabhu).
+
+</details>

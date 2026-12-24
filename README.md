@@ -33,6 +33,8 @@ Happy to talk about scalable architecture, clean APIs and anything LLM shaped. I
   <img alt="stack as a metro map" src="assets/metro-light.svg" width="100%">
 </picture>
 
+<br><br>
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/skyline-dark.svg">
   <img alt="contribution skyline" src="assets/skyline-light.svg" width="100%">

@@ -1,0 +1,280 @@
+#!/usr/bin/env python3
+"""Builds the generated parts of the profile README.
+
+Writes SVGs into assets/, each in a dark and a light variant.
+
+Stdlib only. Needs GITHUB_TOKEN (or GH_TOKEN) in the environment.
+Only public repositories are read.
+"""
+import datetime as dt
+import hashlib
+import json
+import math
+import os
+import pathlib
+import re
+import urllib.parse
+import urllib.request
+
+USER = os.environ.get("PROFILE_USER", "sumithprabhu")
+TOKEN = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+ASSETS = ROOT / "assets"
+ACCENT = "#6C63FF"
+CAT = ["#6C63FF", "#f59e0b", "#10b981", "#ec4899", "#06b6d4"]
+MONO = "ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"
+SANS = "-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif"
+THEMES = {
+    "dark": dict(bg="#0d1117", border="#30363d", fg="#e6edf3", dim="#7d8590",
+                 block="#161b22", lit="#ffd866", off="#21262d", grid="#21262d"),
+    "light": dict(bg="#ffffff", border="#d0d7de", fg="#1f2328", dim="#656d76",
+                  block="#f6f8fa", lit="#6C63FF", off="#d0d7de", grid="#eaeef2"),
+}
+W = 840
+
+
+def api(path, body=None):
+    url = path if path.startswith("http") else "https://api.github.com" + path
+    req = urllib.request.Request(url, data=json.dumps(body).encode() if body else None)
+    req.add_header("Authorization", "Bearer " + TOKEN)
+    req.add_header("Accept", "application/vnd.github+json")
+    req.add_header("User-Agent", "profile-readme-build")
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.load(r)
+
+
+def calendar(year):
+    q = """query($u:String!,$f:DateTime!,$t:DateTime!){user(login:$u){
+      contributionsCollection(from:$f,to:$t){contributionCalendar{totalContributions
+      weeks{contributionDays{date contributionCount}}}}}}"""
+    now = dt.datetime.now(dt.timezone.utc)
+    v = {"u": USER, "f": f"{year}-01-01T00:00:00Z", "t": now.strftime("%Y-%m-%dT%H:%M:%SZ")}
+    cal = api("/graphql", {"query": q, "variables": v})["data"]["user"][
+        "contributionsCollection"]["contributionCalendar"]
+    weeks = [[(d["date"], d["contributionCount"]) for d in w["contributionDays"]]
+             for w in cal["weeks"]]
+    return cal["totalContributions"], weeks
+
+
+def public_repos():
+    repos = api(f"/users/{USER}/repos?type=owner&sort=pushed&per_page=100")
+    return [r for r in repos if not r["private"] and not r["fork"] and r["name"] != USER]
+
+
+def svg(t, w, h, body, label, panel=True):
+    bg = f'<rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="10" fill="{t["bg"]}" stroke="{t["border"]}"/>' if panel else ""
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{label}">
+{bg}
+<g font-family="{MONO}">
+{body}
+</g></svg>
+"""
+
+
+def head(t, w, title, sub=""):
+    return (f'<text x="24" y="32" font-size="14" font-weight="600" fill="{t["fg"]}">{title}</text>'
+            f'<text x="{w - 24}" y="32" font-size="12" fill="{t["dim"]}" text-anchor="end">{sub}</text>')
+
+
+def month_labels(weeks, x0, step, y, t):
+    out, seen = [], None
+    for i, w in enumerate(weeks):
+        m = w[0][0][5:7]
+        if m != seen:
+            seen = m
+            name = dt.date(2000, int(m), 1).strftime("%b").lower()
+            out.append(f'<text x="{x0 + i * step:.0f}" y="{y}" font-size="10" fill="{t["dim"]}">{name}</text>')
+    return "\n".join(out)
+
+
+def skyline(total, weeks, year, t, dark):
+    h, ground, x0 = 250, 205, 30
+    step = (W - 2 * x0) / len(weeks)
+    bw = step - 3
+    sums = [sum(c for _, c in w) for w in weeks]
+    top = max(sums) or 1
+    parts = [head(t, W, f"{USER} / {year} skyline", f"{total:,} contributions · tallest week {top}")]
+    if dark:
+        for i in range(46):
+            d = hashlib.md5(f"s{i}".encode()).digest()
+            parts.append(f'<circle cx="{30 + d[0] / 255 * (W - 60):.0f}" cy="{48 + d[1] / 255 * 70:.0f}" r="{0.5 + d[2] / 255:.1f}" fill="{t["dim"]}" opacity="{0.3 + d[3] / 510:.2f}"/>')
+    for i, (w, s) in enumerate(zip(weeks, sums)):
+        bh = 10 + 135 * math.sqrt(s / top)
+        x, y = x0 + i * step, ground - bh
+        peak = s == top
+        parts.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{bw:.1f}" height="{bh:.1f}" rx="1.5" fill="{ACCENT if peak else t["block"]}" stroke="{t["border"]}" stroke-width="0.5"><title>week of {w[0][0]}: {s}</title></rect>')
+        if peak:
+            parts.append(f'<line x1="{x + bw / 2:.1f}" y1="{y:.1f}" x2="{x + bw / 2:.1f}" y2="{y - 14:.1f}" stroke="{ACCENT}"/><circle cx="{x + bw / 2:.1f}" cy="{y - 15:.1f}" r="2" fill="#ff5f56"><animate attributeName="opacity" values="1;0.2;1" dur="2s" repeatCount="indefinite"/></circle>')
+        for r in range(int((bh - 6) // 7)):
+            for c in range(2):
+                bit = hashlib.md5(f"{w[0][0]}{r}{c}".encode()).digest()[0]
+                on = bit < 60 + 150 * (s / top) ** 0.5
+                fill = ("#ffffff" if peak else t["lit"]) if on else t["off"]
+                parts.append(f'<rect x="{x + 2 + c * (bw - 4) / 2:.1f}" y="{y + 5 + r * 7:.1f}" width="{(bw - 7) / 2:.1f}" height="3.5" fill="{fill}" opacity="{0.9 if on else 0.6}"/>')
+    parts.append(f'<line x1="20" y1="{ground}" x2="{W - 20}" y2="{ground}" stroke="{t["border"]}"/>')
+    parts.append(month_labels(weeks, x0, step, ground + 18, t))
+    return svg(t, W, h, "\n".join(parts), "contribution skyline")
+
+
+STACK = [
+    ("frontend", ["React", "Angular", "Next.js", "TypeScript", "Redux", "NgRx", "RxJS", "Sass"]),
+    ("backend", ["Node.js", "NestJS", "Express", "Java", "Spring Boot", "Python", "FastAPI", "Django"]),
+    ("data", ["PostgreSQL", "MongoDB", "MySQL", "Cosmos DB", "Redis", "Elasticsearch", "Kafka", "GraphQL"]),
+    ("ai", ["RAG", "LangGraph", "LangChain", "MCP servers", "Vector DBs", "Semantic search"]),
+    ("infra", ["AWS", "Docker", "Kubernetes", "Linux", "GitHub Actions", "GitLab CI", "Cypress", "Jest"]),
+    ("web3", ["Solidity", "Foundry", "Hardhat", "ethers.js", "OpenZeppelin"]),
+]
+
+
+def metro(t, hub):
+    gap, top = 54, 86
+    h, mid = top + (len(STACK) - 1) * gap + 44, top + (len(STACK) - 1) * gap / 2
+    colors = CAT + ["#ef4444"]
+    n = sum(len(x) for _, x in STACK)
+    parts = [head(t, W, "stack / metro map", f"{len(STACK)} lines, {n} stations")]
+    for i, (name, stops) in enumerate(STACK):
+        y, c = top + i * gap, colors[i % len(colors)]
+        px, x0, x1 = (150, 268, 772) if hub else (30, 150, 772)
+        end = x0 + (len(stops) - 1) * (x1 - x0) / 7 + 34
+        d = f"M62,{mid} C112,{mid} 112,{y} 162,{y} L{end:.0f},{y}" if hub else f"M70,{y} L{end:.0f},{y}"
+        parts.append(f'<path d="{d}" fill="none" stroke="{c}" stroke-width="4" stroke-linecap="round"/>')
+        parts.append(f'<rect x="{end - 4:.0f}" y="{y - 8}" width="5" height="16" rx="2" fill="{c}"/>')
+        parts.append(f'<rect x="{px}" y="{y - 10}" width="76" height="20" rx="10" fill="{t["bg"]}" stroke="{c}" stroke-width="1.5"/><text x="{px + 38}" y="{y + 4}" font-size="11" font-weight="600" fill="{t["fg"]}" text-anchor="middle">{name}</text>')
+        step = (x1 - x0) / 7
+        for j, s in enumerate(stops):
+            x = x0 + j * step
+            ty = y - 11 if j % 2 == 0 else y + 20
+            parts.append(f'<circle cx="{x:.0f}" cy="{y}" r="5" fill="{t["bg"]}" stroke="{c}" stroke-width="2.5"/><text x="{x:.0f}" y="{ty}" font-size="11" fill="{t["fg"]}" text-anchor="middle">{s}</text>')
+    if hub:
+        parts.append(f'<circle cx="62" cy="{mid}" r="26" fill="{t["bg"]}" stroke="{t["fg"]}" stroke-width="2.5"/><text x="62" y="{mid + 4}" font-size="12" font-weight="600" fill="{t["fg"]}" text-anchor="middle">stack</text>')
+    return svg(t, W, h, "\n".join(parts), "stack as a metro map")
+
+
+HERO_TAGLINE = "Full stack engineer. I take products from first commit to production."
+HERO_LINES = [
+    "$ currently building: agents with LangGraph and MCP",
+    "$ ask me about: scalable architecture, clean APIs",
+    "$ stack: React, Angular, Node.js, Java, Python",
+]
+
+
+def hero(t):
+    h, cx = 196, W / 2
+    p = []
+    for gx in range(28, W, 28):
+        for gy in range(28, h - 10, 28):
+            p.append(f'<circle cx="{gx}" cy="{gy}" r="0.9" fill="{t["border"]}"/>')
+    p.append(f'<text x="{cx}" y="78" font-family="{SANS}" font-size="42" font-weight="700" fill="{t["fg"]}" text-anchor="middle">Sumith Prabhu</text>')
+    p.append(f'<text x="{cx}" y="110" font-family="{SANS}" font-size="17" fill="{t["dim"]}" text-anchor="middle">{HERO_TAGLINE}</text>')
+    p.append(f'<rect x="{cx - 230}" y="134" width="460" height="34" rx="8" fill="{t["block"]}" stroke="{t["border"]}"/>')
+    dur, on = 3.5 * len(HERO_LINES), 1 / len(HERO_LINES)
+    for i, line in enumerate(HERO_LINES):
+        half = len(line) * 7.85 / 2
+        p.append(f'<g opacity="{1 if i == 0 else 0}"><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;{on - 0.03:.3f};{on:.3f};1" dur="{dur}s" begin="{i * 3.5}s" repeatCount="indefinite"/>'
+                 f'<text x="{cx - 6}" y="156" font-size="13" fill="{ACCENT}" text-anchor="middle">{line}</text>'
+                 f'<rect x="{cx - 6 + half + 4:.0f}" y="144" width="8" height="15" fill="{ACCENT}"><animate attributeName="opacity" values="1;1;0;0" dur="1.1s" repeatCount="indefinite"/></rect></g>')
+    return svg(t, W, h, "\n".join(p), "Sumith Prabhu, full stack engineer")
+
+
+def streak(days):
+    best = cur = 0
+    for _, c in days:
+        cur = cur + 1 if c else 0
+        best = max(best, cur)
+    return best
+
+
+def tiles(t, total, weeks, year, new_repos):
+    days = [d for w in weeks for d in w]
+    active = sum(1 for _, c in days if c)
+    data = [(f"{total:,}", f"contributions in {year}"), (f"{active}/{len(days)}", "days with a commit"),
+            (f"{streak(days)} days", "longest streak"), (str(new_repos), f"new public repos, {year}")]
+    p, tw = [], (W - 3 * 12) / 4
+    for i, (big, small) in enumerate(data):
+        x = i * (tw + 12)
+        p.append(f'<rect x="{x + 0.5:.1f}" y="0.5" width="{tw - 1:.1f}" height="87" rx="10" fill="{t["bg"]}" stroke="{t["border"]}"/>')
+        p.append(f'<rect x="{x + 18:.1f}" y="20" width="3" height="26" rx="1.5" fill="{CAT[i]}"/>')
+        p.append(f'<text x="{x + 30:.1f}" y="43" font-family="{SANS}" font-size="26" font-weight="700" fill="{t["fg"]}">{big}</text>')
+        p.append(f'<text x="{x + 18:.1f}" y="68" font-size="11" fill="{t["dim"]}">{small}</text>')
+    return svg(t, W, 88, "\n".join(p), "year in numbers", panel=False)
+
+
+
+
+
+def languages(t, repos, year):
+    w, h = W, 112
+    totals = {}
+    for r in repos:
+        if r["pushed_at"][:4] != str(year):
+            continue
+        try:
+            for lang, b in api(f"/repos/{USER}/{r['name']}/languages").items():
+                totals[lang] = totals.get(lang, 0) + b
+        except Exception:
+            pass
+    ranked = sorted(totals.items(), key=lambda kv: -kv[1])
+    top, rest = ranked[:5], sum(b for _, b in ranked[5:])
+    rows = top + ([("other", rest)] if rest else [])
+    allb = sum(b for _, b in rows) or 1
+    colors = CAT + [t["dim"]]
+    p = [head(t, w, "languages", f"public repos pushed in {year}")]
+    p.append(f'<clipPath id="bar"><rect x="24" y="52" width="{w - 48}" height="14" rx="7"/></clipPath><g clip-path="url(#bar)">')
+    x = 24.0
+    for i, (lang, b) in enumerate(rows):
+        bw = (w - 48) * b / allb
+        p.append(f'<rect x="{x:.1f}" y="52" width="{bw + 0.5:.1f}" height="14" fill="{colors[i]}"/>')
+        x += bw
+    p.append("</g>")
+    cell = (w - 48) / len(rows)
+    for i, (lang, b) in enumerate(rows):
+        cx = 24 + i * cell
+        p.append(f'<circle cx="{cx + 5:.1f}" cy="87" r="5" fill="{colors[i]}"/><text x="{cx + 16:.1f}" y="91" font-size="11.5" fill="{t["fg"]}">{lang[:10]} <tspan fill="{t["dim"]}">{100 * b / allb:.0f}%</tspan></text>')
+    return svg(t, w, h, "\n".join(p), "language mix")
+
+
+LINKS = [("web", "sumith.fun"), ("x", "@SumithPrabhu_"), ("linkedin", "sumith-prabhu"), ("telegram", "sumithprabhu")]
+
+
+GHOST = {"web": "sumith.fun", "x": "x / twitter"}
+
+
+def link_button(t, key, text):
+    kw = len(key) * 7.3 + 20
+    w = int(kw + len(text) * 7.3 + 24)
+    body = (f'<path d="M10.5,0.5 h{kw - 10:.1f} v33 h-{kw - 10:.1f} a10,10 0 0 1 -10,-10 v-13 a10,10 0 0 1 10,-10 z" fill="{ACCENT}"/>'
+            f'<text x="{kw / 2 + 1:.1f}" y="22" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">{key}</text>'
+            f'<text x="{kw + 11:.1f}" y="22" font-size="12" fill="{t["fg"]}">{text}</text>')
+    return svg(t, w, 34, body, f"{key}: {text}")
+
+
+def ghost_button(t, key, text):
+    w = int(len(text) * 7.3 + 46)
+    body = (f'<text x="15" y="22" font-size="12" fill="{t["fg"]}">{text}</text>'
+            f'<path d="M{w - 24},22 l9,-9 m-7,0 h7 v7" fill="none" stroke="{ACCENT}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>')
+    return svg(t, w, 34, body, f"{key}: {text}")
+
+
+def main():
+    year = dt.datetime.now(dt.timezone.utc).year
+    ASSETS.mkdir(exist_ok=True)
+    total, weeks = calendar(year)
+    repos = public_repos()
+    new_repos = sum(1 for r in repos if r["created_at"][:4] == str(year))
+    for name, t in THEMES.items():
+        out = {
+            "skyline": skyline(total, weeks, year, t, name == "dark"),
+            "metro": metro(t, False),
+            "hero": hero(t),
+            "tiles": tiles(t, total, weeks, year, new_repos),
+            "languages": languages(t, repos, year),
+        }
+        for key, text in LINKS:
+            out[f"link-{key}"] = link_button(t, key, text)
+        for k, v in out.items():
+            (ASSETS / f"{k}-{name}.svg").write_text(v)
+    print(f"ok: {total} contributions, {len(weeks)} weeks, {len(repos)} public repos")
+
+
+if __name__ == "__main__":
+    main()

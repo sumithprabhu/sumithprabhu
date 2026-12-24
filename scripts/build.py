@@ -2,7 +2,7 @@
 """Builds the generated parts of the profile README.
 
 Writes SVGs into assets/ (each in a dark and a light variant) and fills the
-<!-- NOW:START --> and <!-- NOWC:START --> blocks in README.md.
+<!-- NOW:START --> block in README.md. The "currently building" line comes from now.txt.
 
 Stdlib only. Needs GITHUB_TOKEN (or GH_TOKEN) in the environment.
 Only public repositories and public pull requests are ever written out.
@@ -256,20 +256,11 @@ def ghost_button(t, key, text):
     return svg(t, w, 34, body, f"{key}: {text}")
 
 
-def now_block(repos, compact):
+def now_block():
     out = []
-    if not compact:
-        out += ["**Recently pushed**", "", "| repo | language | last push |", "| --- | --- | --- |"]
-        for r in repos[:5]:
-            out.append(f"| [{r['name']}]({r['html_url']}) | {r['language'] or 'n/a'} | {r['pushed_at'][:10]} |")
-        out.append("")
-    if repos:
-        try:
-            c = api(f"/repos/{USER}/{repos[0]['name']}/commits?per_page=1")[0]
-            msg = c["commit"]["message"].splitlines()[0][:90].replace("|", "/")
-            out += [f"**Last commit** in [{repos[0]['name']}]({repos[0]['html_url']}): [`{msg}`]({c['html_url']})", ""]
-        except Exception:
-            pass
+    note = ROOT / "now.txt"
+    if note.exists() and note.read_text().strip():
+        out += [f"**Currently building:** {note.read_text().strip().splitlines()[0]}", ""]
     q = urllib.parse.quote(f"author:{USER} is:pr is:merged is:public")
     prs = api(f"/search/issues?q={q}&sort=updated&order=desc&per_page=3").get("items", [])
     if prs:
@@ -308,7 +299,7 @@ def main():
             (ASSETS / f"{k}-{name}.svg").write_text(v)
     readme = ROOT / "README.md"
     text = readme.read_text()
-    new = fill(fill(text, "NOW", now_block(repos, False)), "NOWC", now_block(repos, True))
+    new = fill(text, "NOW", now_block())
     if new != text:
         readme.write_text(new)
     print(f"ok: {total} contributions, {len(weeks)} weeks, {len(repos)} public repos")

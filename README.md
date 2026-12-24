@@ -41,17 +41,7 @@ Happy to talk about scalable architecture, clean APIs and anything LLM shaped. I
 ## Now
 
 <!-- NOW:START -->
-**Recently pushed**
-
-| repo | language | last push |
-| --- | --- | --- |
-| [Parley-Protocol](https://github.com/sumithprabhu/Parley-Protocol) | TypeScript | 2026-12-24 |
-| [Warden](https://github.com/sumithprabhu/Warden) | TypeScript | 2026-12-24 |
-| [Terrace](https://github.com/sumithprabhu/Terrace) | JavaScript | 2026-12-24 |
-| [Corpus](https://github.com/sumithprabhu/Corpus) | TypeScript | 2026-12-24 |
-| [scout](https://github.com/sumithprabhu/scout) | TypeScript | 2026-12-24 |
-
-**Last commit** in [Parley-Protocol](https://github.com/sumithprabhu/Parley-Protocol): [`chore: update todo list (2026-09-24)`](https://github.com/sumithprabhu/Parley-Protocol/commit/96eccf8b3108fd4ece7ed2419e943fc811b51ceb)
+**Currently building:** AI agents with LangGraph and MCP servers
 
 **Latest merged PRs**
 
@@ -59,5 +49,5 @@ Happy to talk about scalable architecture, clean APIs and anything LLM shaped. I
 - [docs: keep the hook secret locally and redeploy after changing it](https://github.com/sumithprabhu/demo-shop/pull/4) in `sumithprabhu/demo-shop`
 - [docs: say which branch deploys where](https://github.com/sumithprabhu/demo-shop/pull/3) in `sumithprabhu/demo-shop`
 
-<sub>refreshed 2026-12-24 14:05 UTC by a GitHub Action</sub>
+<sub>refreshed 2026-12-24 14:17 UTC by a GitHub Action</sub>
 <!-- NOW:END -->

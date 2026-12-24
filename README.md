@@ -21,6 +21,11 @@ Happy to talk about scalable architecture, clean APIs and anything LLM shaped. I
   <img alt="year in numbers" src="assets/tiles-light.svg" width="100%">
 </picture>
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/languages-dark.svg">
+  <img alt="language mix" src="assets/languages-light.svg" width="100%">
+</picture>
+
 ## Stack
 
 <picture>
@@ -51,13 +56,6 @@ Happy to talk about scalable architecture, clean APIs and anything LLM shaped. I
 
 <sub>refreshed 2026-12-24 14:05 UTC by a GitHub Action</sub>
 <!-- NOW:END -->
-
-## Languages
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/languages-dark.svg">
-  <img alt="language mix" src="assets/languages-light.svg" width="100%">
-</picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/skyline-dark.svg">

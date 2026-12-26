@@ -43,12 +43,12 @@ def api(path, body=None):
         return json.load(r)
 
 
-def calendar(year):
+def calendar(since):
     q = """query($u:String!,$f:DateTime!,$t:DateTime!){user(login:$u){
       contributionsCollection(from:$f,to:$t){contributionCalendar{totalContributions
       weeks{contributionDays{date contributionCount}}}}}}"""
     now = dt.datetime.now(dt.timezone.utc)
-    v = {"u": USER, "f": f"{year}-01-01T00:00:00Z", "t": now.strftime("%Y-%m-%dT%H:%M:%SZ")}
+    v = {"u": USER, "f": f"{since}T00:00:00Z", "t": now.strftime("%Y-%m-%dT%H:%M:%SZ")}
     cal = api("/graphql", {"query": q, "variables": v})["data"]["user"][
         "contributionsCollection"]["contributionCalendar"]
     weeks = [[(d["date"], d["contributionCount"]) for d in w["contributionDays"]]
@@ -87,13 +87,13 @@ def month_labels(weeks, x0, step, y, t):
     return "\n".join(out)
 
 
-def skyline(total, weeks, year, t, dark):
+def skyline(total, weeks, t, dark):
     h, ground, x0 = 250, 205, 30
     step = (W - 2 * x0) / len(weeks)
     bw = step - 3
     sums = [sum(c for _, c in w) for w in weeks]
     top = max(sums) or 1
-    parts = [head(t, W, f"{USER} / {year} skyline", f"{total:,} contributions · tallest week {top}")]
+    parts = [head(t, W, f"{USER} / skyline, last 12 months", f"{rounded(total)} contributions · tallest week {top}")]
     if dark:
         for i in range(46):
             d = hashlib.md5(f"s{i}".encode()).digest()
@@ -176,6 +176,11 @@ def hero(t):
     return svg(t, W, h, "\n".join(p), "Sumith Prabhu, full stack engineer")
 
 
+def rounded(n):
+    """3264 -> '3,200+': the profile header and the API never agree to the digit."""
+    return f"{n // 100 * 100:,}+" if n >= 100 else str(n)
+
+
 def streak(days):
     best = cur = 0
     for _, c in days:
@@ -184,11 +189,11 @@ def streak(days):
     return best
 
 
-def tiles(t, total, weeks, year, new_repos):
+def tiles(t, total, weeks, new_repos):
     days = [d for w in weeks for d in w]
     active = sum(1 for _, c in days if c)
-    data = [(f"{total:,}", f"contributions in {year}"), (f"{active}/{len(days)}", "days with a commit"),
-            (f"{streak(days)} days", "longest streak"), (str(new_repos), f"new public repos, {year}")]
+    data = [(rounded(total), "contributions, 12 months"), (f"{active}/{len(days)}", "active days, 12 months"),
+            (f"{streak(days)} days", "longest streak, 12 months"), (str(new_repos), "new repos, 12 months")]
     p, tw = [], (W - 3 * 12) / 4
     for i, (big, small) in enumerate(data):
         x = i * (tw + 12)
@@ -196,17 +201,17 @@ def tiles(t, total, weeks, year, new_repos):
         p.append(f'<rect x="{x + 18:.1f}" y="20" width="3" height="26" rx="1.5" fill="{CAT[i]}"/>')
         p.append(f'<text x="{x + 30:.1f}" y="43" font-family="{SANS}" font-size="26" font-weight="700" fill="{t["fg"]}">{big}</text>')
         p.append(f'<text x="{x + 18:.1f}" y="68" font-size="11" fill="{t["dim"]}">{small}</text>')
-    return svg(t, W, 88, "\n".join(p), "year in numbers", panel=False)
+    return svg(t, W, 88, "\n".join(p), "last 12 months in numbers", panel=False)
 
 
 
 
 
-def languages(t, repos, year):
+def languages(t, repos, since):
     w, h = W, 112
     totals = {}
     for r in repos:
-        if r["pushed_at"][:4] != str(year):
+        if r["pushed_at"][:10] < since:
             continue
         try:
             for lang, b in api(f"/repos/{USER}/{r['name']}/languages").items():
@@ -218,7 +223,7 @@ def languages(t, repos, year):
     rows = top + ([("other", rest)] if rest else [])
     allb = sum(b for _, b in rows) or 1
     colors = CAT + [t["dim"]]
-    p = [head(t, w, "languages", f"public repos pushed in {year}")]
+    p = [head(t, w, "languages", "public repos, last 12 months")]
     p.append(f'<clipPath id="bar"><rect x="24" y="52" width="{w - 48}" height="14" rx="7"/></clipPath><g clip-path="url(#bar)">')
     x = 24.0
     for i, (lang, b) in enumerate(rows):
@@ -256,18 +261,18 @@ def ghost_button(t, key, text):
 
 
 def main():
-    year = dt.datetime.now(dt.timezone.utc).year
+    since = (dt.datetime.now(dt.timezone.utc).date() - dt.timedelta(days=364)).isoformat()
     ASSETS.mkdir(exist_ok=True)
-    total, weeks = calendar(year)
+    total, weeks = calendar(since)
     repos = public_repos()
-    new_repos = sum(1 for r in repos if r["created_at"][:4] == str(year))
+    new_repos = sum(1 for r in repos if r["created_at"][:10] >= since)
     for name, t in THEMES.items():
         out = {
-            "skyline": skyline(total, weeks, year, t, name == "dark"),
+            "skyline": skyline(total, weeks, t, name == "dark"),
             "metro": metro(t, False),
             "hero": hero(t),
-            "tiles": tiles(t, total, weeks, year, new_repos),
-            "languages": languages(t, repos, year),
+            "tiles": tiles(t, total, weeks, new_repos),
+            "languages": languages(t, repos, since),
         }
         for key, text in LINKS:
             out[f"link-{key}"] = link_button(t, key, text)

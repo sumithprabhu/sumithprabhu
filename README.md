@@ -18,7 +18,7 @@ Happy to talk about scalable architecture, clean APIs and anything LLM shaped. I
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/tiles-dark.svg">
-  <img alt="year in numbers" src="assets/tiles-light.svg" width="100%">
+  <img alt="last 12 months in numbers" src="assets/tiles-light.svg" width="100%">
 </picture>
 
 <picture>

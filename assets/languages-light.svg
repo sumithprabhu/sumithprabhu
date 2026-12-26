@@ -3,16 +3,16 @@
 <g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">
 <text x="24" y="32" font-size="14" font-weight="600" fill="#1f2328">languages</text><text x="816" y="32" font-size="12" fill="#656d76" text-anchor="end">public repos pushed in 2026</text>
 <clipPath id="bar"><rect x="24" y="52" width="792" height="14" rx="7"/></clipPath><g clip-path="url(#bar)">
-<rect x="24.0" y="52" width="330.6" height="14" fill="#6C63FF"/>
-<rect x="354.1" y="52" width="284.4" height="14" fill="#f59e0b"/>
-<rect x="638.0" y="52" width="153.1" height="14" fill="#10b981"/>
-<rect x="790.6" y="52" width="10.7" height="14" fill="#ec4899"/>
-<rect x="800.8" y="52" width="6.5" height="14" fill="#06b6d4"/>
-<rect x="806.8" y="52" width="9.7" height="14" fill="#656d76"/>
+<rect x="24.0" y="52" width="377.1" height="14" fill="#6C63FF"/>
+<rect x="400.6" y="52" width="255.1" height="14" fill="#f59e0b"/>
+<rect x="655.1" y="52" width="137.4" height="14" fill="#10b981"/>
+<rect x="792.0" y="52" width="10.8" height="14" fill="#ec4899"/>
+<rect x="802.4" y="52" width="5.9" height="14" fill="#06b6d4"/>
+<rect x="807.7" y="52" width="8.8" height="14" fill="#656d76"/>
 </g>
-<circle cx="29.0" cy="87" r="5" fill="#6C63FF"/><text x="40.0" y="91" font-size="11.5" fill="#1f2328">TypeScript <tspan fill="#656d76">42%</tspan></text>
-<circle cx="161.0" cy="87" r="5" fill="#f59e0b"/><text x="172.0" y="91" font-size="11.5" fill="#1f2328">Solidity <tspan fill="#656d76">36%</tspan></text>
-<circle cx="293.0" cy="87" r="5" fill="#10b981"/><text x="304.0" y="91" font-size="11.5" fill="#1f2328">JavaScript <tspan fill="#656d76">19%</tspan></text>
+<circle cx="29.0" cy="87" r="5" fill="#6C63FF"/><text x="40.0" y="91" font-size="11.5" fill="#1f2328">TypeScript <tspan fill="#656d76">48%</tspan></text>
+<circle cx="161.0" cy="87" r="5" fill="#f59e0b"/><text x="172.0" y="91" font-size="11.5" fill="#1f2328">Solidity <tspan fill="#656d76">32%</tspan></text>
+<circle cx="293.0" cy="87" r="5" fill="#10b981"/><text x="304.0" y="91" font-size="11.5" fill="#1f2328">JavaScript <tspan fill="#656d76">17%</tspan></text>
 <circle cx="425.0" cy="87" r="5" fill="#ec4899"/><text x="436.0" y="91" font-size="11.5" fill="#1f2328">CSS <tspan fill="#656d76">1%</tspan></text>
 <circle cx="557.0" cy="87" r="5" fill="#06b6d4"/><text x="568.0" y="91" font-size="11.5" fill="#1f2328">Java <tspan fill="#656d76">1%</tspan></text>
 <circle cx="689.0" cy="87" r="5" fill="#656d76"/><text x="700.0" y="91" font-size="11.5" fill="#1f2328">other <tspan fill="#656d76">1%</tspan></text>

@@ -48,15 +48,15 @@
 <circle cx="522" cy="93" r="1.2" fill="#7d8590" opacity="0.66"/>
 <circle cx="700" cy="69" r="0.7" fill="#7d8590" opacity="0.31"/>
 <circle cx="376" cy="58" r="0.9" fill="#7d8590" opacity="0.74"/>
-<rect x="30.0" y="165.8" width="11.7" height="39.2" rx="1.5" fill="#161b22" stroke="#30363d" stroke-width="0.5"><title>week of 2025-12-30: 22</title></rect>
-<rect x="32.0" y="170.8" width="2.4" height="3.5" fill="#21262d" opacity="0.6"/>
-<rect x="35.9" y="170.8" width="2.4" height="3.5" fill="#ffd866" opacity="0.9"/>
-<rect x="32.0" y="177.8" width="2.4" height="3.5" fill="#21262d" opacity="0.6"/>
-<rect x="35.9" y="177.8" width="2.4" height="3.5" fill="#21262d" opacity="0.6"/>
-<rect x="32.0" y="184.8" width="2.4" height="3.5" fill="#21262d" opacity="0.6"/>
-<rect x="35.9" y="184.8" width="2.4" height="3.5" fill="#ffd866" opacity="0.9"/>
-<rect x="32.0" y="191.8" width="2.4" height="3.5" fill="#21262d" opacity="0.6"/>
-<rect x="35.9" y="191.8" width="2.4" height="3.5" fill="#ffd866" opacity="0.9"/>
+<rect x="30.0" y="169.3" width="11.7" height="35.7" rx="1.5" fill="#161b22" stroke="#30363d" stroke-width="0.5"><title>week of 2025-12-31: 17</title></rect>
+<rect x="32.0" y="174.3" width="2.4" height="3.5" fill="#ffd866" opacity="0.9"/>
+<rect x="35.9" y="174.3" width="2.4" height="3.5" fill="#21262d" opacity="0.6"/>
+<rect x="32.0" y="181.3" width="2.4" height="3.5" fill="#21262d" opacity="0.6"/>
+<rect x="35.9" y="181.3" width="2.4" height="3.5" fill="#21262d" opacity="0.6"/>
+<rect x="32.0" y="188.3" width="2.4" height="3.5" fill="#ffd866" opacity="0.9"/>
+<rect x="35.9" y="188.3" width="2.4" height="3.5" fill="#21262d" opacity="0.6"/>
+<rect x="32.0" y="195.3" width="2.4" height="3.5" fill="#21262d" opacity="0.6"/>
+<rect x="35.9" y="195.3" width="2.4" height="3.5" fill="#21262d" opacity="0.6"/>
 <rect x="44.7" y="159.8" width="11.7" height="45.2" rx="1.5" fill="#161b22" stroke="#30363d" stroke-width="0.5"><title>week of 2026-01-04: 32</title></rect>
 <rect x="46.7" y="164.8" width="2.4" height="3.5" fill="#21262d" opacity="0.6"/>
 <rect x="50.6" y="164.8" width="2.4" height="3.5" fill="#ffd866" opacity="0.9"/>
@@ -771,35 +771,37 @@
 <rect x="786.4" y="184.0" width="2.4" height="3.5" fill="#ffffff" opacity="0.9"/>
 <rect x="782.6" y="191.0" width="2.4" height="3.5" fill="#ffffff" opacity="0.9"/>
 <rect x="786.4" y="191.0" width="2.4" height="3.5" fill="#21262d" opacity="0.6"/>
-<rect x="795.3" y="99.7" width="11.7" height="105.3" rx="1.5" fill="#161b22" stroke="#30363d" stroke-width="0.5"><title>week of 2026-12-27: 234</title></rect>
-<rect x="797.3" y="104.7" width="2.4" height="3.5" fill="#ffd866" opacity="0.9"/>
-<rect x="801.1" y="104.7" width="2.4" height="3.5" fill="#ffd866" opacity="0.9"/>
-<rect x="797.3" y="111.7" width="2.4" height="3.5" fill="#ffd866" opacity="0.9"/>
-<rect x="801.1" y="111.7" width="2.4" height="3.5" fill="#ffd866" opacity="0.9"/>
-<rect x="797.3" y="118.7" width="2.4" height="3.5" fill="#21262d" opacity="0.6"/>
-<rect x="801.1" y="118.7" width="2.4" height="3.5" fill="#ffd866" opacity="0.9"/>
-<rect x="797.3" y="125.7" width="2.4" height="3.5" fill="#21262d" opacity="0.6"/>
-<rect x="801.1" y="125.7" width="2.4" height="3.5" fill="#ffd866" opacity="0.9"/>
-<rect x="797.3" y="132.7" width="2.4" height="3.5" fill="#ffd866" opacity="0.9"/>
-<rect x="801.1" y="132.7" width="2.4" height="3.5" fill="#21262d" opacity="0.6"/>
-<rect x="797.3" y="139.7" width="2.4" height="3.5" fill="#ffd866" opacity="0.9"/>
-<rect x="801.1" y="139.7" width="2.4" height="3.5" fill="#ffd866" opacity="0.9"/>
-<rect x="797.3" y="146.7" width="2.4" height="3.5" fill="#21262d" opacity="0.6"/>
-<rect x="801.1" y="146.7" width="2.4" height="3.5" fill="#ffd866" opacity="0.9"/>
-<rect x="797.3" y="153.7" width="2.4" height="3.5" fill="#ffd866" opacity="0.9"/>
-<rect x="801.1" y="153.7" width="2.4" height="3.5" fill="#ffd866" opacity="0.9"/>
-<rect x="797.3" y="160.7" width="2.4" height="3.5" fill="#21262d" opacity="0.6"/>
-<rect x="801.1" y="160.7" width="2.4" height="3.5" fill="#ffd866" opacity="0.9"/>
-<rect x="797.3" y="167.7" width="2.4" height="3.5" fill="#ffd866" opacity="0.9"/>
-<rect x="801.1" y="167.7" width="2.4" height="3.5" fill="#21262d" opacity="0.6"/>
-<rect x="797.3" y="174.7" width="2.4" height="3.5" fill="#21262d" opacity="0.6"/>
-<rect x="801.1" y="174.7" width="2.4" height="3.5" fill="#21262d" opacity="0.6"/>
-<rect x="797.3" y="181.7" width="2.4" height="3.5" fill="#ffd866" opacity="0.9"/>
-<rect x="801.1" y="181.7" width="2.4" height="3.5" fill="#ffd866" opacity="0.9"/>
-<rect x="797.3" y="188.7" width="2.4" height="3.5" fill="#21262d" opacity="0.6"/>
-<rect x="801.1" y="188.7" width="2.4" height="3.5" fill="#ffd866" opacity="0.9"/>
-<rect x="797.3" y="195.7" width="2.4" height="3.5" fill="#ffd866" opacity="0.9"/>
-<rect x="801.1" y="195.7" width="2.4" height="3.5" fill="#21262d" opacity="0.6"/>
+<rect x="795.3" y="90.2" width="11.7" height="114.8" rx="1.5" fill="#161b22" stroke="#30363d" stroke-width="0.5"><title>week of 2026-12-27: 283</title></rect>
+<rect x="797.3" y="95.2" width="2.4" height="3.5" fill="#ffd866" opacity="0.9"/>
+<rect x="801.1" y="95.2" width="2.4" height="3.5" fill="#ffd866" opacity="0.9"/>
+<rect x="797.3" y="102.2" width="2.4" height="3.5" fill="#ffd866" opacity="0.9"/>
+<rect x="801.1" y="102.2" width="2.4" height="3.5" fill="#ffd866" opacity="0.9"/>
+<rect x="797.3" y="109.2" width="2.4" height="3.5" fill="#21262d" opacity="0.6"/>
+<rect x="801.1" y="109.2" width="2.4" height="3.5" fill="#ffd866" opacity="0.9"/>
+<rect x="797.3" y="116.2" width="2.4" height="3.5" fill="#21262d" opacity="0.6"/>
+<rect x="801.1" y="116.2" width="2.4" height="3.5" fill="#ffd866" opacity="0.9"/>
+<rect x="797.3" y="123.2" width="2.4" height="3.5" fill="#ffd866" opacity="0.9"/>
+<rect x="801.1" y="123.2" width="2.4" height="3.5" fill="#21262d" opacity="0.6"/>
+<rect x="797.3" y="130.2" width="2.4" height="3.5" fill="#ffd866" opacity="0.9"/>
+<rect x="801.1" y="130.2" width="2.4" height="3.5" fill="#ffd866" opacity="0.9"/>
+<rect x="797.3" y="137.2" width="2.4" height="3.5" fill="#21262d" opacity="0.6"/>
+<rect x="801.1" y="137.2" width="2.4" height="3.5" fill="#ffd866" opacity="0.9"/>
+<rect x="797.3" y="144.2" width="2.4" height="3.5" fill="#ffd866" opacity="0.9"/>
+<rect x="801.1" y="144.2" width="2.4" height="3.5" fill="#ffd866" opacity="0.9"/>
+<rect x="797.3" y="151.2" width="2.4" height="3.5" fill="#ffd866" opacity="0.9"/>
+<rect x="801.1" y="151.2" width="2.4" height="3.5" fill="#ffd866" opacity="0.9"/>
+<rect x="797.3" y="158.2" width="2.4" height="3.5" fill="#ffd866" opacity="0.9"/>
+<rect x="801.1" y="158.2" width="2.4" height="3.5" fill="#21262d" opacity="0.6"/>
+<rect x="797.3" y="165.2" width="2.4" height="3.5" fill="#21262d" opacity="0.6"/>
+<rect x="801.1" y="165.2" width="2.4" height="3.5" fill="#21262d" opacity="0.6"/>
+<rect x="797.3" y="172.2" width="2.4" height="3.5" fill="#ffd866" opacity="0.9"/>
+<rect x="801.1" y="172.2" width="2.4" height="3.5" fill="#ffd866" opacity="0.9"/>
+<rect x="797.3" y="179.2" width="2.4" height="3.5" fill="#21262d" opacity="0.6"/>
+<rect x="801.1" y="179.2" width="2.4" height="3.5" fill="#ffd866" opacity="0.9"/>
+<rect x="797.3" y="186.2" width="2.4" height="3.5" fill="#ffd866" opacity="0.9"/>
+<rect x="801.1" y="186.2" width="2.4" height="3.5" fill="#21262d" opacity="0.6"/>
+<rect x="797.3" y="193.2" width="2.4" height="3.5" fill="#ffd866" opacity="0.9"/>
+<rect x="801.1" y="193.2" width="2.4" height="3.5" fill="#21262d" opacity="0.6"/>
 <line x1="20" y1="205" x2="820" y2="205" stroke="#30363d"/>
 <text x="30" y="223" font-size="10" fill="#7d8590">dec</text>
 <text x="45" y="223" font-size="10" fill="#7d8590">jan</text>

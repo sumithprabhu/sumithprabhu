@@ -3,10 +3,10 @@
 <g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">
 <text x="24" y="32" font-size="14" font-weight="600" fill="#1f2328">languages</text><text x="816" y="32" font-size="12" fill="#656d76" text-anchor="end">public repos, last 12 months</text>
 <clipPath id="bar"><rect x="24" y="52" width="792" height="14" rx="7"/></clipPath><g clip-path="url(#bar)">
-<rect x="24.0" y="52" width="452.2" height="14" fill="#6C63FF"/>
-<rect x="475.7" y="52" width="208.5" height="14" fill="#f59e0b"/>
-<rect x="683.7" y="52" width="113.0" height="14" fill="#10b981"/>
-<rect x="796.2" y="52" width="9.1" height="14" fill="#ec4899"/>
+<rect x="24.0" y="52" width="451.5" height="14" fill="#6C63FF"/>
+<rect x="475.0" y="52" width="207.8" height="14" fill="#f59e0b"/>
+<rect x="682.3" y="52" width="114.5" height="14" fill="#10b981"/>
+<rect x="796.3" y="52" width="9.1" height="14" fill="#ec4899"/>
 <rect x="804.8" y="52" width="4.9" height="14" fill="#06b6d4"/>
 <rect x="809.2" y="52" width="7.3" height="14" fill="#656d76"/>
 </g>
